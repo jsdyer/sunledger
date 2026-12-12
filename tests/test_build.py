@@ -49,7 +49,7 @@ class BuildTests(unittest.TestCase):
             self.assertIn('first=' + site['slug'], page)
             self.assertIn('Monthly solar energy in ' + name, page)
             self.assertEqual(page.count('<th scope="row">'), 12)
-        self.assertEqual(len(urls), len(data['sources']) + 1)
+        self.assertEqual(len(urls), len(data['sources']) + 2)
 
     def test_url_matches_tool_id(self):
         self.edit(url="/different/")

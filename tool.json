@@ -1,7 +1,7 @@
 {
   "id": "sunledger",
   "title": "Sun Ledger",
-  "description": "Compare monthly solar energy in six Canadian cities, see how winter compares with summer and explore NASA’s clear-sky estimates.",
+  "description": "Compare monthly solar energy in six Canadian cities or follow sunrise, sunset and day length through a year in cities worldwide.",
   "category": "field-kit",
   "tags": [
     "solar energy",
@@ -13,7 +13,13 @@
     "Calgary",
     "Winnipeg",
     "Toronto",
-    "Montréal"
+    "Montréal",
+    "daylight",
+    "sunrise",
+    "sunset",
+    "Glasgow",
+    "Vancouver",
+    "Edinburgh"
   ],
   "icon": "lightbulb",
   "url": "/sunledger/",
@@ -21,8 +27,8 @@
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "snapshot",
-    "detail": "NASA POWER provides monthly all-sky and clear-sky solar energy for grid areas around Langley, Calgary, Winnipeg, Toronto, Montréal and Halifax.",
+    "mode": "mixed",
+    "detail": "Monthly NASA POWER solar energy and live day lengths from SunriseSunset.io at GeoNames city coordinates.",
     "cadence": "Monthly",
     "probes": [
       {

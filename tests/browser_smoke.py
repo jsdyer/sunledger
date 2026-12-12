@@ -73,6 +73,23 @@ def main():
                 page.get_by_role('link', name='See this month in the chart').click()
                 page.locator('#work').wait_for(state='visible')
                 assert page.locator('#first').input_value() == 'Winnipeg'
+                # Offline fixture for a year, a directory outage and a replacement city.
+                import datetime
+                def days(route):
+                    times=[dict(date=str(datetime.date(2026,1,1)+datetime.timedelta(days=i)),
+                                sunrise='08:00:00',sunset='16:00:00',day_length='8:00:00')
+                           for i in range(365)]
+                    route.fulfill(json=dict(status='OK',results=times),headers={'Access-Control-Allow-Origin':'*'})
+                page.route('https://api.sunrisesunset.io/**',days)
+                page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/daylight/?day=2026-02-01")
+                page.locator('#lead').wait_for()
+                assert 'Glasgow' in page.inner_text('#cards')
+                page.fill('#q1','Edinburg')
+                page.click('#go')
+                page.get_by_text('June 21',exact=True).click()
+                assert 'Edinburgh' in page.inner_text('#cards')
+                assert 'day=2026-06-21' in page.url
+                assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: month, year, benchmark, source rows and mobile chart")

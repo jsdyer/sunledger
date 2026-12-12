@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare daylight around the world · Sun Ledger · CoolCode</title>
+<meta name="description" content="Compare sunrise, sunset and day length in any two cities. Slide through a year and find when the longer day switches sides.">
+<link rel="canonical" href="https://coolcode.ca/sunledger/daylight/">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="./day.css">
+<script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+<script type="module" src="./app.mjs"></script>
+</head>
+<body data-tool-id="sunledger">
+<a class="skip" href="#main">Skip to comparison</a>
+<header><nav><a href="https://coolcode.ca/">← CoolCode</a><a href="https://github.com/jsdyer/sunledger">Project source ↗</a></nav></header>
+<main id="main">
+<div class="views"><a href="../">Canadian solar energy</a><a href="../cities/">City profiles</a><a href="./" aria-current="page">Daylight worldwide</a></div>
+<div class="mast"><div><h1>Who gets the longer day?</h1><p>Slide through the year to compare daylight from sunrise to sunset. Clouds affect solar energy, but the length of the day follows the seasons.</p></div><div class="mark" aria-hidden="true">☀</div></div>
+<div class="choices">
+  <div><label for="q0">First city</label><input id="q0" type="search" autocomplete="off" maxlength="70"><select aria-label="First city matches" id="s0"></select></div>
+  <div><label for="q1">Second city</label><input id="q1" type="search" autocomplete="off" maxlength="70"><select aria-label="Second city matches" id="s1"></select></div>
+  <div><label for="date">Local date in each city</label><input type="date" id="date" required></div>
+  <button id="go" type="button">Compare</button>
+</div>
+<div class="examples"><span>Try a pair</span><button data-pair="6173331,2648579">Vancouver & Glasgow</button><button data-pair="6049429,2650225">Langley & Edinburgh</button><button data-pair="6324729,2147714">Halifax & Sydney, AU</button><button data-pair="184745,3133895">Nairobi & Tromsø</button></div>
+<p class="tip" id="cities" role="status">Loading the world city index…</p>
+<p id="status" role="status"></p>
+<noscript>Please enable JavaScript for the interactive chart.</noscript>
+<section id="results" hidden>
+  <h2 id="lead" aria-live="polite"></h2>
+  <div class="pair" id="cards"></div>
+  <div class="scale"><b>Hours of daylight</b><span id="dateText"></span></div>
+  <div class="chart"><div id="scale"><span>24</span><span>18</span><span>12</span><span>6</span><span>0</span></div><div>
+  <svg id="plot" viewBox="0 0 730 240" preserveAspectRatio="none" role="img" aria-label="Day length in hours, from January through December"></svg>
+  <input type="range" min="0" step="1" id="slider" aria-label="Day of year">
+  <div id="months" aria-hidden="true"></div></div></div>
+  <div class="examples" id="jumps"></div>
+  <p id="change"></p>
+  <div class="examples"><a href="./" id="share">Link to this comparison</a><button id="download">Save daily hours as CSV</button></div>
+</section>
+<p class="tip">Times use the local clock in each city. A daylight hour can be cloudy. Polar night counts as zero hours and midnight sun as 24. Buildings and nearby hills may obscure the Sun.</p>
+<p class="tip">City search stays here. This view sends city coordinates and the requested year to <a href="https://sunrisesunset.io/">SunriseSunset.io</a> for calculated solar times. City data adapted from <a href="https://www.geonames.org/">GeoNames</a> via <a href="/weatherarchive/climate/cities/">Weather Archive</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+</main></body></html>

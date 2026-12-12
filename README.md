@@ -4,6 +4,7 @@
 
 <!-- coolcode:guide -->
 Compare winter sunlight around Langley, Calgary, Winnipeg, Toronto, Montréal and Halifax. In December the 2001–2020 daily mean was 1.00 kWh/m² in Winnipeg and 1.17 in Toronto. Each city profile includes all twelve monthly averages and compares its latest available reading with the same calendar month in the baseline.
+The Daylight worldwide tab compares two cities on any date. Jump between June and December or find when Glasgow overtakes Vancouver.
 <!-- /coolcode:guide -->
 
 ## Reading the chart
@@ -18,7 +19,15 @@ The [NASA POWER Monthly and Annual API](https://power.larc.nasa.gov/docs/service
 
 The public [snapshot](https://coolcode.ca/sunledger/data/solar.json) gives the retrieval date, start and end dates, coordinates, source URLs, NASA dataset codes, column order and all paired monthly values in source precision. Coverage begins in January 2001. A month appears only after its calendar month has ended and NASA has published both parameters for all six places. New months may arrive with a lag. The refresh checks coordinates, units, missing-data flags, baseline completeness and continuity with the last good edition before publication. NASA's special month 13 is an annual aggregate and is excluded. Monthly refresh runs on the 7th at 14:36 UTC and can be triggered manually.
 
-The browser downloads one static file from CoolCode. Changing a city, month, year or benchmark runs locally. The page stores no visitor input. The per-location NASA source links make direct requests only when opened.
+The Canadian energy view downloads one static file from CoolCode. Changing a city, month, year or benchmark runs locally. The page stores no visitor input. The per-location NASA source links make direct requests only when opened.
+
+## Daylight worldwide
+
+[Compare Vancouver with Glasgow](https://coolcode.ca/sunledger/daylight/?a=6173331&b=2648579&day=2026-12-21). Search for any city in Weather Archive’s [GeoNames city index](https://coolcode.ca/weatherarchive/climate/cities/places.json), adapted from [GeoNames](https://www.geonames.org/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Matching stays local. The eight example places are bundled for use if the index is offline.
+
+The browser sends only city coordinates and date ranges to [SunriseSunset.io](https://sunrisesunset.io/api/) for the calculation. GET https://api.sunrisesunset.io/json uses lat, lng, date_start, date_end and time_format=24 with no registration. A year takes one request per city, two for leap years. Previously fetched city-years are reused in memory. URLs carry GeoNames IDs and date. The export preserves the selected IDs, local date, local clock times and duration in seconds.
+
+Use the date slider or select a point on the plot. A change in lead is the first reported day when the longer day switches cities. Ties do not count. Day length comes directly from the provider, with explicit polar night and midnight sun represented as 0 and 24 hours respectively. Gaps remain missing. These are calculated daylight windows, independent of clouds and the energy estimates on the other tab.
 
 ## Build and verify
 

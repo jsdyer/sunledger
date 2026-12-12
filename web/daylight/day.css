@@ -1,0 +1,24 @@
+main{padding-bottom:3rem}h1{font-size:clamp(2.4rem,5vw,4.6rem)}.mast{padding:1rem 0}.mast p{font:1.02rem/1.5 system-ui}
+.choices,.pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0;align-items:end}
+.choices>*{min-width:0}
+input,button,select{font:inherit;color:inherit;border-radius:.35rem;border:1px solid #9b9684;background:#fffdf6;padding:.5rem;min-height:44px}
+input,select{width:100%;display:block}
+button{cursor:pointer;background:var(--paper);font-size:.92rem}
+button:hover,button:focus{background:var(--wash)}
+#go{background:var(--ink);color:white;padding:.6rem 1.5rem;font-weight:bold}
+.examples,.scale{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem 1rem;margin:.65rem 0}
+.examples button{border:0;border-bottom:1px dotted var(--ink);padding:.15rem;min-height:32px;border-radius:0}
+.tip{max-width:90ch}
+#results{border-block:1px solid var(--line);padding:1.2rem 0}
+#lead{font-size:clamp(1.5rem,3vw,2.2rem)}
+.pair{align-items:stretch}.pair article{border-left:.35rem solid currentColor;padding:0 .8rem;color:var(--west);overflow-wrap:anywhere}
+.pair article+article{border-left-style:dashed;color:var(--east)}
+.pair strong,.pair b{display:block}.pair span{font-size:.95rem;color:var(--ink)}.pair b{font:600 clamp(1.3rem,3vw,2rem)/1.5 var(--serif)}
+.chart{display:grid;grid-template-columns:2rem 1fr;margin:1rem 0}
+#plot{width:100%;height:clamp(150px,20vw,265px);display:block;cursor:crosshair;background:#fffdf6}
+#scale{display:flex;flex-direction:column;justify-content:space-between;font-size:.75rem;margin:-.5rem 0 3.5rem}
+#slider{margin:0;padding:0;cursor:pointer;accent-color:var(--ink)}
+#months{display:flex;justify-content:space-around;font-size:.8rem}
+.scale{justify-content:space-between}
+@media(min-width:850px){.choices{grid-template-columns:1fr 1fr 12rem auto}}
+@media(max-width:580px){.choices{grid-template-columns:1fr}.choices>div:nth-child(3){grid-column:1}.mark{display:none}.pair{gap:.25rem}.pair article{padding:0 .4rem}.pair span{font-size:.85rem}#months span:nth-child(even){display:none}}

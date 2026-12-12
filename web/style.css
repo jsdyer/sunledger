@@ -388,3 +388,7 @@ footer span {
 .places {list-style: none; padding: 0;}
 .places li {padding: .75rem 0; border-bottom: 1px solid var(--line);}
 .places span {display: block; color: var(--soft); font-size: .94rem;}
+
+.views { display:flex; flex-wrap:wrap; gap:.3rem; border-bottom:1px solid var(--line); padding:.75rem 0 }
+.views a { padding:.5rem .8rem; border-radius:.4rem; font-size:.93rem; font-weight:600 }
+.views a[aria-current], .views a:hover { color:var(--paper); background:var(--ink); text-decoration:none }

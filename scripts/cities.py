@@ -18,7 +18,7 @@ def page(stage, path, title, description, content):
 <link rel="canonical" href="{BASE}{path}"><link rel="stylesheet" href="{up}style.css"></head>
 <body><a class="skip" href="#main">Skip to readings</a>
 <header><nav><a href="{up}">← Sun Ledger</a><a href="https://coolcode.ca/">CoolCode</a></nav></header>
-<main id="main" class="profile"><h1>{escape(title)}</h1><p class="intro">{escape(description)}</p>{content}</main>
+<main id="main" class="profile"><div class="views"><a href="{up}">Canadian solar energy</a><a aria-current="page" href="{up}cities/">City profiles</a><a href="{up}daylight/">Daylight worldwide</a></div><h1>{escape(title)}</h1><p class="intro">{escape(description)}</p>{content}</main>
 <footer><a href="{up}cities/">All city profiles</a><a href="https://coolcode.ca/about/#our-commitments">How CoolCode works</a></footer>
 </body></html>''', encoding='utf-8')
 
@@ -31,7 +31,7 @@ def city_pages(stage, data):
     if any(len(rows) != 20 for rows in by_month):
         raise ValueError('City profiles require 20 observations for every baseline month')
 
-    entries, paths = [], ['cities/']
+    entries, paths = [], ['cities/', 'daylight/']
     for name, source in sorted(data['sources'].items()):
         slug = source['slug']
         path = f'cities/{slug}/'
