@@ -1,0 +1,31 @@
+h1 {font-size:clamp(2.8rem,6vw,5rem)}
+#status {color:var(--soft); font-size:.9rem}
+#presets,.capacity {display:flex; align-items:center; flex-wrap:wrap; gap:.6rem; margin:1rem 0}
+#desk button {font:inherit; color:var(--ink); background:transparent; cursor:pointer; border:1px solid var(--line); padding:.55rem .85rem; border-radius:.3rem}
+#desk button:hover {background:var(--wash)}
+#roofs,.output {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem}
+#roofs>div {display:grid; grid-template-columns:1.3fr 1fr; gap:.5rem; padding:1rem; background:var(--wash); border-top:4px solid var(--west)}
+#roofs>div+div {border-color:var(--east)}
+#roofs label {min-width:0}
+#roofs select {width:100%}
+#roofs strong,#roofs small {grid-column:1/-1}
+#roofs strong,#lead,#detail strong {font:600 clamp(1.25rem,2.3vw,2rem)/1.25 var(--serif)}
+#size {flex:auto; accent-color:var(--ink); min-height:2rem; min-width:7rem}
+#power {font-weight:bold; width:5rem}
+.output {grid-template-columns:2fr 1fr; margin:1rem 0}
+#desk #plot button {display:grid; width:100%; grid-template-columns:2.3rem 1fr 9rem; gap:.5rem; align-items:center; border:0; border-top:1px solid var(--line); min-height:44px; border-radius:0; padding:.4rem; text-align:left}
+#plot small {text-align:right; font-variant-numeric:tabular-nums}
+#plot i {display:block; background:var(--west); height:10px}
+#plot i+i {background:var(--east); margin-top:3px}
+#plot [aria-pressed=true] {box-shadow:inset 0 0 0 2px var(--ink); font-weight:bold}
+#detail {padding:1.1rem; background:var(--wash); border-top:3px solid var(--ink); scroll-margin-top:8rem}
+#detail h3 {border-top:3px solid var(--west); padding-top:.8rem; margin-bottom:.4rem}
+#detail p+h3 {border-color:var(--east)}
+.links {margin-bottom:2rem}
+section>p {max-width:78ch}
+@media(max-width:690px){
+ #roofs,.output {grid-template-columns:minmax(0,1fr)}
+ #desk #plot button {grid-template-columns:2rem 1fr 7rem}
+ #plot small {font-size:.75rem}
+ #roofs>div {padding:.65rem}
+}

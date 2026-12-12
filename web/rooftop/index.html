@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare rooftop solar output by city · Sun Ledger</title>
+<meta name="description" content="Compare rooftop electricity estimates for two cities or roof directions. Adjust panel capacity and see the change month by month.">
+<link rel="canonical" href="https://coolcode.ca/sunledger/rooftop/">
+<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="roof.css">
+<script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+<script type="module" src="app.mjs"></script>
+</head><body data-tool-id="sunledger">
+<a href="#main" class="skip">Skip to comparison</a>
+<header><nav><a href="https://coolcode.ca/">← CoolCode</a><a href="https://github.com/jsdyer/sunledger">Project source ↗</a></nav></header>
+<main id="main">
+<div class="views"><a href="../">Canadian solar energy</a><a href="../cities/">City profiles</a><a href="../daylight/">Daylight worldwide</a><a href="./" aria-current="page">Rooftop solar</a></div>
+<div class="mast"><div><h1>How much could a roof generate?</h1><p>Compare modelled electricity from two fixed arrays. Choose the same city twice to see what changes when panels face a different direction.</p></div><div class="mark" aria-hidden="true">☀</div></div>
+<p class="tip">Based on 2005–2023 weather. Calculations run locally. The page URL includes your choices, so reloading or sharing it sends those choices to CoolCode. Data and calculations based on <a href="https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis_en">PVGIS</a> – © European Union, Joint Research Centre.</p>
+<p role="status" id="status">Loading the saved estimates…</p>
+<section id="desk" hidden>
+<div id="presets"></div>
+<div id="roofs"></div>
+<div class="capacity"><label for="size">Capacity per roof</label><input id="size" type="range" min=".5" max="25" step=".5" value="5"><output id="power" for="size"></output></div>
+<p id="lead" aria-live="polite"></p>
+<p class="tip">Each bar shows average monthly electricity in kilowatt-hours (kWh). Select a month to compare the two estimates and their year-to-year variation.</p>
+<div class="output"><div id="plot"></div><div id="detail" aria-live="polite" tabindex="-1"></div></div>
+<div class="links"><a id="share">Link to these roofs</a><button id="save">Download CSV</button><a href="../data/pvgis.json">Saved inputs</a></div>
+</section>
+<section><h2>How to read the estimates</h2>
+<p>Panel capacity in kilowatts peak (kWp) describes rated power. Each estimate scales a 1 kWp system by the capacity you choose. The 35° tilt stays fixed. In the Southern Hemisphere the north option uses the PVGIS azimuth of −179°, one degree from north. Each array uses building-integrated crystalline silicon panels with a 14% system loss setting and a terrain horizon. Neighbouring buildings, trees, snow and actual equipment can change output.</p>
+<p>PVGIS 5.3 uses ERA5 weather for the same period at every point. Standard deviation describes the variation between years. It does not predict the range for a particular roof. Annual values come directly from the annual estimate, so rounded monthly figures can add up slightly differently.</p>
+<p id="sources"></p>
+<p><a href="https://re.jrc.ec.europa.eu/pvg_tools/en/">Explore another point with PVGIS</a> · <a href="https://github.com/jsdyer/sunledger/blob/main/scripts/pvgis.py">Calculation inputs</a></p>
+</section>
+</main>
+<footer><a href="../">Sun Ledger</a><a href="https://coolcode.ca/report/?tool=sunledger">Report an issue</a></footer>
+</body></html>

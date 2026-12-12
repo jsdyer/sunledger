@@ -1,7 +1,7 @@
 {
   "id": "sunledger",
   "title": "Sun Ledger",
-  "description": "Compare monthly solar energy in six Canadian cities or follow sunrise, sunset and day length through a year in cities worldwide.",
+  "description": "Compare solar energy in six Canadian cities, explore daylight worldwide or estimate monthly rooftop solar output by city and panel direction.",
   "category": "field-kit",
   "tags": [
     "solar energy",
@@ -19,7 +19,10 @@
     "sunset",
     "Glasgow",
     "Vancouver",
-    "Edinburgh"
+    "Edinburgh",
+    "PVGIS",
+    "solar panels",
+    "rooftop solar"
   ],
   "icon": "lightbulb",
   "url": "/sunledger/",
@@ -28,7 +31,7 @@
   "access": "browser",
   "data_info": {
     "mode": "mixed",
-    "detail": "Monthly NASA POWER solar energy and live day lengths from SunriseSunset.io at GeoNames city coordinates.",
+    "detail": "Monthly NASA POWER energy, live SunriseSunset.io daylight at GeoNames locations and fixed 2005–2023 PVGIS rooftop estimates.",
     "cadence": "Monthly",
     "probes": [
       {

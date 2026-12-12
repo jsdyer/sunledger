@@ -1,0 +1,114 @@
+[
+  {
+    "id": "langley",
+    "name": "Langley",
+    "lat": 49.15,
+    "lon": -122.66,
+    "region": "BC"
+  },
+  {
+    "id": "halifax",
+    "name": "Halifax",
+    "lat": 44.65,
+    "lon": -63.58,
+    "region": "NS"
+  },
+  {
+    "id": "winnipeg",
+    "name": "Winnipeg",
+    "lat": 49.9,
+    "lon": -97.14,
+    "region": "MB"
+  },
+  {
+    "id": "calgary",
+    "name": "Calgary",
+    "lat": 51.05,
+    "lon": -114.07,
+    "region": "AB"
+  },
+  {
+    "id": "montreal",
+    "name": "Montréal",
+    "lat": 45.5,
+    "lon": -73.57,
+    "region": "QC"
+  },
+  {
+    "id": "toronto",
+    "name": "Toronto",
+    "lat": 43.65,
+    "lon": -79.38,
+    "region": "ON"
+  },
+  {
+    "id": "vancouver",
+    "name": "Vancouver",
+    "lat": 49.2827,
+    "lon": -123.1207,
+    "region": "BC"
+  },
+  {
+    "id": "glasgow",
+    "name": "Glasgow",
+    "lat": 55.86515,
+    "lon": -4.25763,
+    "region": "Scotland"
+  },
+  {
+    "id": "edinburgh",
+    "name": "Edinburgh",
+    "lat": 55.9533,
+    "lon": -3.1883,
+    "region": "Scotland"
+  },
+  {
+    "id": "whitehorse",
+    "name": "Whitehorse",
+    "lat": 60.7212,
+    "lon": -135.0568,
+    "region": "YT"
+  },
+  {
+    "id": "phoenix",
+    "name": "Phoenix",
+    "lat": 33.4484,
+    "lon": -112.074,
+    "region": "AZ"
+  },
+  {
+    "id": "tokyo",
+    "name": "Tokyo",
+    "lat": 35.6762,
+    "lon": 139.6503,
+    "region": "Japan"
+  },
+  {
+    "id": "nairobi",
+    "name": "Nairobi",
+    "lat": -1.2864,
+    "lon": 36.8172,
+    "region": "Kenya"
+  },
+  {
+    "id": "sydney",
+    "name": "Sydney",
+    "lat": -33.8688,
+    "lon": 151.2093,
+    "region": "Australia"
+  },
+  {
+    "id": "santiago",
+    "name": "Santiago",
+    "lat": -33.4489,
+    "lon": -70.6693,
+    "region": "Chile"
+  },
+  {
+    "id": "paris",
+    "name": "Paris",
+    "lat": 48.8566,
+    "lon": 2.3522,
+    "region": "France"
+  }
+]

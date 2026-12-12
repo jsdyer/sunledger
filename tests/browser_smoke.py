@@ -91,6 +91,21 @@ def main():
                 assert 'day=2026-06-21' in page.url
                 assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
                 assert not errors, errors
+                page.get_by_role('link', name='Rooftop solar').click()
+                page.locator('#desk').wait_for()
+                assert page.locator('#plot button').count() == 12
+                assert page.locator('#city-b').input_value() == 'glasgow'
+                page.get_by_text('Turn a roof',exact=True).click()
+                assert page.locator('#city-b').input_value() == 'langley'
+                assert page.locator('#face-b').input_value() == 'west'
+                page.locator('#plot button').nth(10).click()
+                assert page.locator('#detail h2').inner_text() == 'November'
+                assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
+                page.reload()
+                page.locator('#desk').wait_for()
+                assert page.locator('#detail h2').inner_text() == 'November'
+                assert page.locator('#face-b').input_value() == 'west'
+                assert not errors, errors
                 browser.close()
             print("Browser checks passed: month, year, benchmark, source rows and mobile chart")
         finally:

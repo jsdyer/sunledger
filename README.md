@@ -5,6 +5,7 @@
 <!-- coolcode:guide -->
 Compare winter sunlight around Langley, Calgary, Winnipeg, Toronto, Montréal and Halifax. In December the 2001–2020 daily mean was 1.00 kWh/m² in Winnipeg and 1.17 in Toronto. Each city profile includes all twelve monthly averages and compares its latest available reading with the same calendar month in the baseline.
 The Daylight worldwide tab compares two cities on any date. Jump between June and December or find when Glasgow overtakes Vancouver.
+Rooftop solar compares monthly electricity from two cities or panel directions. Try turning the same Langley roof from south to west.
 <!-- /coolcode:guide -->
 
 ## Reading the chart
@@ -50,3 +51,13 @@ Public GitHub repositories can have scheduled workflows disabled after 60 days o
 
 This is an interim mitigation, not a scheduling guarantee: GitHub does not document active-workflow renewal as a permanent exemption, and scheduled runs can be delayed or dropped. A scheduler on our own Linux server is the planned independent trigger. The guard does not collect data, create dummy commits, or change source/check timestamps; successful collection and published data freshness still need monitoring.
 <!-- /schedule-reliability -->
+
+## Rooftop solar
+
+[Compare Langley with Glasgow](https://coolcode.ca/sunledger/rooftop/?a=langley&b=glasgow&kw=5&month=12). With 5 kWp facing south at a fixed 35° tilt, modelled annual production averages about 5,755 kWh in Langley and 4,403 kWh in Glasgow. Try setting both locations to Vancouver and changing one panel direction. Select a month for its share of the year and historical variability. The link preserves the settings and the CSV includes the source query for each roof.
+
+Data and calculations based on PVGIS – © European Union, Joint Research Centre. [API reference](https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis/using-pvgis-5/api-non-interactive-service_en) · [Usage conditions](https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis/general-information/usage-conditions-data-protection_en).
+
+The Python collector requests PVGIS 5.3 PVcalc once per location and direction. Browsers load only the saved file for calculations. The fixed 2005–2023 PVGIS-ERA5 reference period does not move with the monthly NASA POWER refresh. The model uses a terrain horizon, 14% system losses, and building-integrated crystalline silicon modules. The equator-facing case uses south in the Northern Hemisphere and approximately north in the Southern Hemisphere (PVGIS returns −179° for a requested 180°). The other cases face east and west. Local obstructions or different equipment can change results.
+
+Each record stores monthly [E_m, SD_m] and annual [E_y, SD_y] estimates in kWh per 1 kWp. The app scales the average and interannual standard deviation linearly by peak capacity. The model's annual average can differ from a sum of rounded months. This historical reference requires no rolling update. To add a location, extend scripts/roofs.json and run `python3 scripts/pvgis.py` outside the browser. The script validates all locations and replaces the snapshot only on full success. Run the tests and build before publishing.
