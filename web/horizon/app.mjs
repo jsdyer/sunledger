@@ -281,7 +281,7 @@ function search() {
       if (matches.length === 50) break;
     }
   }
-  $("matches").replaceChildren(
+  $("city-options").replaceChildren(
     new Option(
       matches.length
         ? "Select a city"
@@ -435,9 +435,9 @@ async function init() {
   $("locate").onsubmit = fetchLocation;
   $("locate").oninput = cancel;
   $("query").oninput = search;
-  $("matches").onchange = () => {
-    if ($("matches").value) {
-      [$("lat").value, $("lon").value] = $("matches").value.split(",");
+  $("city-options").onchange = () => {
+    if ($("city-options").value) {
+      [$("lat").value, $("lon").value] = $("city-options").value.split(",");
     }
   };
   $("tool").hidden = false;

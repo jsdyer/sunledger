@@ -137,7 +137,7 @@ def main():
                 page.route('https://s3.amazonaws.com/elevation-tiles-prod/**', lambda r: r.abort())
                 page.click('#other')
                 page.fill('#query','Langley')
-                page.locator('#matches').select_option(index=1)
+                page.locator('#city-options').select_option(index=1)
                 assert float(page.locator('#lat').input_value()) == 49.10107
                 page.click('#load')
                 page.get_by_text('Could not load the full terrain', exact=False).wait_for()
