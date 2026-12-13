@@ -1,7 +1,7 @@
 {
   "id": "sunledger",
   "title": "Sun Ledger",
-  "description": "Compare solar energy in six Canadian cities, explore daylight worldwide or estimate monthly rooftop solar output by city and panel direction.",
+  "description": "Compare Canadian solar energy and worldwide daylight, or see how panel direction, tilt and capacity change monthly rooftop electricity.",
   "category": "field-kit",
   "tags": [
     "solar energy",
@@ -22,7 +22,10 @@
     "Edinburgh",
     "PVGIS",
     "solar panels",
-    "rooftop solar"
+    "rooftop solar",
+    "panel tilt",
+    "panel orientation",
+    "solar production"
   ],
   "icon": "lightbulb",
   "url": "/sunledger/",

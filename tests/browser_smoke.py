@@ -98,6 +98,7 @@ def main():
                 page.get_by_text('Turn a roof',exact=True).click()
                 assert page.locator('#city-b').input_value() == 'langley'
                 assert page.locator('#face-b').input_value() == 'west'
+                page.select_option('#tilt-b','60')
                 page.locator('#plot button').nth(10).click()
                 assert page.locator('#detail h2').inner_text() == 'November'
                 assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
@@ -105,6 +106,13 @@ def main():
                 page.locator('#desk').wait_for()
                 assert page.locator('#detail h2').inner_text() == 'November'
                 assert page.locator('#face-b').input_value() == 'west'
+                assert page.locator('#tilt-b').input_value() == '60'
+                page.get_by_text('Shallow vs steep',exact=True).click()
+                assert page.locator('#tilt-a').input_value() == '10'
+                page.locator('#plot button').nth(11).click()
+                page.get_by_text('Compare for the year',exact=True).click()
+                assert page.locator('#tilt-b').input_value() == '35'
+                assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: month, year, benchmark, source rows and mobile chart")

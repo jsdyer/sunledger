@@ -30,3 +30,27 @@ test('scales kWh and dispersion and exports the two roofs with credit',()=>{
   assert.match(out,/Joint Research Centre/);
   assert.ok(out.includes(b.source));
 });
+
+import {tilts,bestRoof} from '../web/rooftop/model.mjs';
+test('all roof options agree with PVGIS, including the south-of-equator azimuth convention',()=>{
+  for(const p of places) for(const f of directions) for(const t of tilts) {
+    const r=estimate(p,f,2,t);
+    assert.equal(+new URL(r.source).searchParams.get('angle'),t);
+    assert.equal(r.series.length,12);
+    assert.ok(Math.abs(r.series.reduce((a,v)=>a+v.mean,0)-r.annual.mean)<.21);
+    assert.ok(r.series.every(({mean,sd})=>Number.isFinite(mean)&&mean>=0&&Number.isFinite(sd)&&sd>=0));
+    const expected=f==='equator'?(p.lat<0?180:0):f==='east'?-90:90;
+    assert.equal(+new URL(r.source).searchParams.get('aspect'),expected);
+  }
+  assert.throws(()=>estimate(city('langley'),'east',2,30));
+});
+test('shallow and steep Langley roofs trade places seasonally',()=>{
+  const base=estimate(city('langley'),'equator',5,10);
+  const winter=bestRoof(base,5,11);
+  assert.equal(winter.best.tilt,60);
+  assert.equal(bestRoof(base,5,5).best.tilt,10);
+  assert.equal(bestRoof(base,5).best.tilt,35);
+  assert.ok(winter.gain>0);
+  assert.equal(bestRoof(winter.best,5,11).gain,0);
+  assert.match(csv([base,winter.best],5,retrieved),/"South","60"/);
+});
