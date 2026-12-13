@@ -1,4 +1,4 @@
-import { calculate, dateAt, timeAt, validDay } from "./model.mjs";
+import { dailyTotals, highlights, calculate, dateAt, timeAt, validDay } from "./model.mjs";
 import { extent, pickMinute, plot } from "./chart.mjs";
 import { custom } from "./terrain.mjs";
 import { norm, label } from "../daylight/model.mjs";
@@ -116,6 +116,78 @@ function showMonths(day) {
     }),
   );
 }
+let scanPlace,scanYear,days,scanTask=0;
+const selectedDay=$("annual-day");
+function selectTotal(i) {
+  const row=days[i];
+  const label=row.day+(row.direct==null?" · Local date skipped":
+    " · "+duration(row.blocked)+" blocked · "+duration(row.direct)+" direct sun");
+  selectedDay.value=i;
+  selectedDay.setAttribute("aria-valuetext",label);
+  set("annual-note",label);
+  $("open-day").disabled=row.direct==null;
+  $("annual-plot").style.setProperty("--where",((i+.5)/days.length*100)+"%");
+}
+function buildYear() {
+  const day=$("day").value,year=Number(day.slice(0,4));
+  if(!$("scan").open || !validDay(day))return;
+  if(scanPlace===place&&scanYear===year&&days){
+    selectTotal(days.findIndex(r=>r.day===day));
+    return;
+  }
+  const task=++scanTask, location=place;
+  $("annual").hidden=true;
+  days=null;
+  set("scan-status","Calculating "+year+" for "+place.name+"…");
+  const rows=[],iter=dailyTotals(location,year);
+  function chunk() {
+    if(task!==scanTask || location!==place || !$("scan").open)return;
+    try {
+      const stop=performance.now()+14;
+      do {
+        const next=iter.next();
+        if(next.done){finish();return}
+        rows.push(next.value);
+      }while(performance.now()<stop);
+      setTimeout(chunk,0);
+    }catch{
+      set("scan-status","Could not calculate this calendar. Try a different year or place.");
+    }
+  }
+  function finish() {
+    const {most,longest,total,count}=highlights(rows);
+    scanPlace=place;scanYear=year;days=rows;
+    const peak=Math.max(1,most.blocked);
+    set("scan-status",place.name+" · "+year+" · "+count+" days · "+
+      Math.round(total/60).toLocaleString("en-CA")+" hours blocked in total. "+
+      (most.blocked<0.5?"Less than a minute blocked on any day.":
+        "Largest loss on "+most.day+" ("+duration(most.blocked)+")."));
+    $("annual-bars").replaceChildren(...rows.map(row=>{
+      const bar=el("span");
+      bar.style.height=(100*(row.blocked||0)/peak)+"%";
+      return bar;
+    }));
+    $("annual-months").replaceChildren(...Array.from("JFMAMJJASOND",m=>el("span",m)));
+    selectedDay.max=days.length-1;
+    $("most").onclick=()=>selectTotal(days.indexOf(most));
+    $("longest").onclick=()=>selectTotal(days.indexOf(longest));
+    $("annual").hidden=false;
+    selectTotal(days.findIndex(r=>r.day===day));
+  }
+  chunk();
+}
+$("scan").ontoggle=buildYear;
+selectedDay.oninput=()=>selectTotal(+selectedDay.value);
+$("annual-plot").onclick=e=>{
+  const box=e.currentTarget.getBoundingClientRect();
+  selectTotal(Math.max(0,Math.min(days.length-1,Math.floor((e.clientX-box.left)*days.length/box.width))));
+};
+$("open-day").onclick=()=>{
+  loadDay(days[+selectedDay.value].day);
+  $("headline").setAttribute("tabindex","-1");
+  $("headline").focus({preventScroll:true});
+  $("headline").scrollIntoView({block:"center"});
+};
 function loadDay(day) {
   $("day").value = day;
   set("message", "");
@@ -197,6 +269,7 @@ function loadDay(day) {
   $("first").disabled = $("last").disabled = !visible.duration;
   cursor(visible.duration ? Math.ceil(visible.first) : result.peak);
   showMonths(day);
+  buildYear();
   const url = new URL(location.href);
   url.search = "";
   url.hash = "";

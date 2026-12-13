@@ -170,6 +170,19 @@
             <h2>How does that change with the seasons?</h2>
             <p class="tip" id="monthNote"></p>
             <div id="months"></div>
+            <details id="scan">
+              <summary>Which day loses the most sunlight to terrain?</summary>
+              <p class="tip">Compare every day in the selected year. This uses the same skyline and minute-by-minute calculation as the day view. Cloud cover is excluded.</p>
+              <p id="scan-status" role="status"></p>
+              <div id="annual" hidden>
+                <div id="annual-plot" aria-hidden="true"><div id="annual-bars"></div><i></i></div>
+                <div id="annual-months" aria-hidden="true"></div>
+                <label for="annual-day">Minutes blocked by the terrain each day</label>
+                <input type="range" id="annual-day" min="0" aria-label="Day of the year">
+                <p id="annual-note"></p>
+                <div class="buttons"><button id="most">Most blocked</button><button id="longest">Most direct sun</button><button id="open-day">See this day’s solar path ↑</button></div>
+              </div>
+            </details>
           </section>
         </section>
         <section class="methods">

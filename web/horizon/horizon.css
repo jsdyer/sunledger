@@ -235,3 +235,15 @@ h1 {
     padding: 0.4rem 0.5rem;
   }
 }
+
+#scan{border-top:1px solid var(--line);padding-top:1rem;margin-top:1rem}
+#scan summary{font:bold 1.25rem var(--serif);cursor:pointer;padding:.5rem 0}
+#annual-plot{height:130px;position:relative;cursor:crosshair;background:#f3eddd}
+#annual-bars{display:flex;align-items:flex-end;height:100%;border-bottom:1px solid var(--ink)}
+#annual-bars span{flex:1;background:#aa4b0f}
+#annual-plot i{display:block;position:absolute;left:var(--where);top:0;width:2px;height:100%;background:#07372e;box-shadow:0 0 0 1px white}
+#annual-months{display:grid;grid-template-columns:repeat(12,1fr);text-align:center;font-size:.8rem;margin:.45rem 0 .85rem}
+#annual-day{display:block;width:100%;accent-color:#176048;cursor:ew-resize;height:2.4rem}
+#annual-note{font-variant-numeric:tabular-nums;font-weight:bold;margin:.35rem 0 .75rem}
+#annual .buttons{display:flex;flex-wrap:wrap}
+#tool #open-day{color:white;background:#124a41}

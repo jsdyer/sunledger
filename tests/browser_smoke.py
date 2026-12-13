@@ -121,6 +121,16 @@ def main():
                 assert page.locator('#tr').inner_text() > page.locator('#fr').inner_text()
                 assert page.locator('#ts').inner_text() < page.locator('#fs').inner_text()
                 assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
+                page.click('#scan summary')
+                page.wait_for_selector('#annual-day')
+                assert page.locator('#annual-bars span').count() in (365,366)
+                page.click('#most')
+                selected=page.inner_text('#annual-note')[:10]
+                assert selected in page.inner_text('#scan-status')
+                page.click('#open-day')
+                assert page.input_value('#day') == selected
+                page.click('#scan summary')
+                page.click('[data-md="12-21"]')
                 page.click('#high')
                 assert 'Direct sun' in page.inner_text('#instant')
                 page.click('#last')

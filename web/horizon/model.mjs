@@ -163,3 +163,23 @@ export function calculate(place, day) {
     blocked: flat.duration - visible.duration,
   };
 }
+
+// Retain only the daily totals. Do not hold a full year of minute observations.
+export function* dailyTotals(place, year) {
+  for(let stamp=Date.UTC(year,0,1);stamp<Date.UTC(year+1,0,1);stamp+=86400000){
+    const day=new Date(stamp).toISOString().slice(0,10);
+    try {
+      const r=calculate(place,day);
+      yield {day,blocked:r.blocked,direct:r.visible.duration};
+    } catch (err) {
+      if(!err.message.startsWith("This date was skipped"))throw err;
+      yield {day,blocked:null,direct:null};
+    }
+  }
+}
+export function highlights(days) {
+  const usable=days.filter(r=>r.direct!=null);
+  const best=key=>usable.reduce((a,b)=>b[key]>a[key]?b:a);
+  return {most:best('blocked'),longest:best('direct'),
+    total:usable.reduce((sum,row)=>sum+row.blocked,0),count:usable.length};
+}

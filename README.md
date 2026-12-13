@@ -6,7 +6,7 @@
 Compare winter sunlight around Langley, Calgary, Winnipeg, Toronto, Montréal and Halifax. In December the 2001–2020 daily mean was 1.00 kWh/m² in Winnipeg and 1.17 in Toronto. Each city profile includes all twelve monthly averages and compares its latest available reading with the same calendar month in the baseline.
 The Daylight worldwide tab compares two cities on any date. Jump between June and December or find when Glasgow overtakes Vancouver.
 Rooftop solar compares monthly electricity from two cities or panel directions. Try Shallow vs steep in Langley. Pick December and June to see how the best of the nine angles can change with the season.
-In Terrain sunrise, try Banff on December 21 and June 21. Drag the time slider to see which ridges block direct sun. Pick another place or enter coordinates and choose its time zone.
+In Terrain sunrise, try Banff on December 21 and June 21. Open the year comparison below the monthly bars to find the day that loses the most direct sunlight to terrain. Drag the time slider to see which ridges block direct sun. Pick another place or enter coordinates and choose its time zone.
 <!-- /coolcode:guide -->
 
 ## Reading the chart
@@ -66,6 +66,8 @@ Each record stores monthly [E_m, SD_m] and annual [E_y, SD_y] estimates in kWh p
 ## Terrain sunrise
 
 [Watch the Sun cross the ridge at Banff](https://coolcode.ca/sunledger/horizon/?place=banff&day=2026-12-21). The flat comparison estimates first and last contact with a level horizon. The terrain comparison interpolates the skyline along the changing solar bearing and includes every interval when the Sun’s upper edge clears it. Tap the timeline or use its time slider. Monthly bars show the same local day of the month, falling back to the last day of shorter months. The CSV gives each minute, including UTC and local times, viewpoint, compass bearing, upper-edge angle, terrain angle and visibility.
+
+The optional annual comparison runs the minute model in short batches in the browser, retains only the daily totals and highlights the largest loss and longest duration of direct sun. It counts every real local calendar date, omitting dates skipped by time-zone transitions. The bars show minutes blocked relative to the maximum for that place and year. Select a date to review the underlying skyline and minute-level CSV.
 
 The snapshot contains 39 reference points. The European Commission Joint Research Centre’s [PVGIS horizon profile](https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis/using-pvgis-5/pvgis-5-tools/horizon-profile_en) supplies one elevation angle per 7.5°, starting at north. Reproduce this static terrain edition using `python3 scripts/horizons.py` and [the location list](scripts/horizons.csv). It requests `GET https://re.jrc.ec.europa.eu/api/v5_3/printhorizon` with lat, lon and outputformat=json. Each source URL and the retrieval date are in [the snapshot](web/data/horizons.json). The script checks coordinates, angle order, bounds and wraparound before replacing the file. Data and calculations based on PVGIS – © European Union, Joint Research Centre.
 

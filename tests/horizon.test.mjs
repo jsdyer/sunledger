@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import {calculate,position,limb,horizon,windows,timeAt,validDay} from "../web/horizon/model.mjs";
+import {dailyTotals,highlights,calculate,position,limb,horizon,windows,timeAt,validDay} from "../web/horizon/model.mjs";
 import {gridFor,decode,surface,scan} from "../web/horizon/terrain.mjs";
 
 const {places} = JSON.parse(fs.readFileSync(new URL("../web/data/horizons.json",import.meta.url)));
@@ -66,4 +66,16 @@ test("Mapzen tile decoding, wrapping and azimuth on a synthetic ramp",()=>{
  assert.ok(p.angles[90]>5&&p.angles[90]<6);
  assert.equal(p.angles[270],0);
  assert.equal(p.angles.length,360);
+});
+
+test("calendar handles leap day and retains minute model totals",()=>{
+  const site=places.find(p=>p.id==="banff");
+  const iter=dailyTotals(site,2024);
+  const rows=Array.from({length:60},()=>iter.next().value);
+  const day=calculate(site,"2024-02-29");
+  assert.deepEqual(rows.at(-1),{day:"2024-02-29",blocked:day.blocked,direct:day.visible.duration});
+  const chart=highlights([...rows,{direct:null,blocked:null}]);
+  assert.equal(chart.count,60);
+  assert.equal(chart.most.blocked,Math.max(...rows.map(r=>r.blocked)));
+  assert.equal(chart.longest.direct,Math.max(...rows.map(r=>r.direct)));
 });
