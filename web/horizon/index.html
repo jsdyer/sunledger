@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>When does the Sun clear the mountains? · Sun Ledger</title>
+    <meta
+      name="description"
+      content="See how a mountain skyline changes sunrise and sunset. Compare first and last direct sun with a flat horizon, choose a date or explore your own location."
+    />
+    <link rel="canonical" href="https://coolcode.ca/sunledger/horizon/" />
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="horizon.css" />
+    <script
+      defer
+      src="/assets/tool-metrics.js"
+      referrerpolicy="no-referrer"
+    ></script>
+    <script type="module" src="app.mjs"></script>
+  </head>
+  <body data-tool-id="sunledger">
+    <a href="#main" class="skip">Skip to comparison</a>
+    <header>
+      <nav>
+        <a href="https://coolcode.ca/">← CoolCode</a
+        ><a href="https://github.com/jsdyer/sunledger">Project source ↗</a>
+      </nav>
+    </header>
+    <main id="main">
+      <div class="views">
+        <a href="../">Canadian solar energy</a
+        ><a href="../cities/">City profiles</a
+        ><a href="../daylight/">Daylight worldwide</a
+        ><a href="../rooftop/">Rooftop solar</a
+        ><a href="./" aria-current="page">Terrain sunrise</a>
+      </div>
+      <div class="mast">
+        <div>
+          <h1>When does the Sun clear the ridge?</h1>
+          <p>
+            Follow the Sun above a mountain skyline. Compare the first and last
+            direct rays with the same day on a flat horizon.
+          </p>
+        </div>
+        <div class="mark" aria-hidden="true">☀</div>
+      </div>
+      <noscript>Enable JavaScript to calculate the solar path.</noscript>
+      <p id="init" role="status">Loading the saved terrain profiles…</p>
+      <div id="tool" hidden>
+        <div class="controls">
+          <label>Reference point<select id="place"></select></label>
+          <label
+            >Local date<input
+              id="day"
+              type="date"
+              min="1910-01-01"
+              max="2099-12-31"
+              required
+          /></label>
+          <div class="buttons">
+            <button id="today">Today</button
+            ><button data-md="06-21">June 21</button
+            ><button data-md="12-21">Dec 21</button
+            ><button id="other">Try another place</button>
+          </div>
+        </div>
+        <section id="custom" hidden>
+          <h2>Your own viewpoint</h2>
+          <p class="tip">
+            Search the city index or enter coordinates for a point on land. Set
+            its time zone before loading. Calculation stays in your browser.
+            Loading terrain sends surrounding map tile numbers to AWS, which
+            reveal the approximate area. Use a public location.
+          </p>
+          <form id="locate" class="fields">
+            <label
+              >City or town<input
+                id="query"
+                type="search"
+                placeholder="Try Jasper or Innsbruck"
+                maxlength="64"
+            /></label>
+            <label
+              >Choose a match<select id="matches">
+                <option>Or enter coordinates below</option>
+              </select></label
+            >
+            <label
+              >Latitude<input
+                id="lat"
+                type="number"
+                required
+                min="-80"
+                max="80"
+                step="any"
+            /></label>
+            <label
+              >Longitude<input
+                id="lon"
+                type="number"
+                required
+                min="-180"
+                max="180"
+                step="any"
+            /></label>
+            <label>Time zone at this point<select id="zone"></select></label>
+            <button class="load" id="load" type="submit">
+              Load local terrain
+            </button>
+          </form>
+          <p class="tip" id="placeNote"></p>
+          <p id="notice" role="status"></p>
+        </section>
+        <p id="message" role="alert"></p>
+        <section id="results">
+          <p id="point" class="kicker"></p>
+          <div class="spread">
+            <div id="viz">
+              <h2 id="headline" aria-live="polite"></h2>
+              <p class="tip">
+                Select an instant on the chart or drag the time slider. The
+                green area is the height of the terrain in the direction of the
+                Sun at that time.
+              </p>
+              <div class="legend">
+                <span><i class="west"></i> Sun’s upper edge</span
+                ><span><i class="east"></i> Terrain</span
+                ><span><i class="cap"></i> Flat horizon</span>
+              </div>
+              <canvas
+                id="path"
+                role="img"
+                aria-label="Altitude of the Sun and the terrain over time. The times are also listed beside the chart."
+              ></canvas>
+              <label for="cursor" class="skip">Explore by time</label>
+              <input type="range" id="cursor" aria-label="Explore by time" />
+              <div id="instant"></div>
+              <div class="buttons">
+                <button id="first">First direct sun</button
+                ><button id="high">Highest Sun</button
+                ><button id="last">Last direct sun</button>
+              </div>
+            </div>
+            <aside class="reading">
+              <h2 id="dayHeading"></h2>
+              <div class="times">
+                <span></span><span>Flat</span><span>Terrain</span>
+              </div>
+              <div class="times">
+                <span>Sunrise</span><strong id="fr"></strong
+                ><strong id="tr"></strong>
+              </div>
+              <div class="times">
+                <span>Sunset</span><strong id="fs"></strong
+                ><strong id="ts"></strong>
+              </div>
+              <div class="times">
+                <span>Direct sun</span><strong id="fd"></strong
+                ><strong id="td"></strong>
+              </div>
+              <p id="delta"></p>
+              <p class="tip" id="windows"></p>
+              <div class="links">
+                <a id="share">Link to this view</a
+                ><button id="save">Download CSV</button>
+              </div>
+            </aside>
+          </div>
+          <section class="records">
+            <h2>How does that change with the seasons?</h2>
+            <p class="tip" id="monthNote"></p>
+            <div id="months"></div>
+          </section>
+        </section>
+        <section class="methods">
+          <h2>Reading the skyline</h2>
+          <div>
+            <p id="source"></p>
+            <p>
+              All times use the selected location’s time zone and the browser’s
+              clock rules. A clear sky is assumed. The times describe when any
+              part of the Sun can appear, including brief glimpses between
+              peaks. It can be light outside even while the Sun is behind a
+              mountain.
+            </p>
+            <p>
+              The calculation follows
+              <a href="https://gml.noaa.gov/grad/solcalc/calcdetails.html"
+                >NOAA’s solar geometry</a
+              >
+              at one-minute steps with interpolated crossings. A flat sunrise
+              places the Sun’s centre about 0.83° below horizontal. At higher
+              angles the calculation allows for the Sun’s apparent radius and
+              the decreasing effect of atmospheric refraction.
+            </p>
+            <p>
+              Results estimate conditions at a single point. Small changes in
+              position can shift the times considerably. Elevation grids may
+              smooth over narrow peaks or include urban artefacts. Buildings,
+              trees and local haze are not reliably captured. Compare
+              <a href="../daylight/">worldwide daylight</a> for the unobstructed
+              view.
+            </p>
+            <p>
+              Reference data and calculations based on
+              <a
+                href="https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis/using-pvgis-5/pvgis-5-tools/horizon-profile_en"
+                >PVGIS</a
+              >
+              – © European Union, Joint Research Centre. Preset links include a
+              place ID and date. Custom coordinates stay out of links and
+              storage.
+            </p>
+            <details id="credits">
+              <summary>Custom terrain and city credits</summary>
+              <p>
+                City search uses
+                <a
+                  href="https://coolcode.ca/weatherarchive/climate/cities/places.json"
+                  >Weather Archive’s city index</a
+                >
+                adapted from
+                <a href="https://www.geonames.org/">GeoNames</a> under
+                <a href="https://creativecommons.org/licenses/by/4.0/"
+                  >CC BY 4.0</a
+                >. The index loads when you open the custom form. Searching
+                stays local.
+              </p>
+              <p>
+                Custom points use
+                <a href="https://registry.opendata.aws/terrain-tiles/"
+                  >Mapzen Terrain Tiles on AWS</a
+                >. Each scan follows 360 bearings, assuming an eye height of two
+                metres above the terrain and allowing for Earth’s curvature. The
+                scan uses nearby and wider elevation grids and ignores terrain
+                below horizontal. The saved PVGIS profiles use a different
+                method and can give different estimates.
+              </p>
+              <p>
+                <a
+                  href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+                  >Terrain source credits</a
+                >
+              </p>
+              <ul>
+                <li>
+                  Canada terrain data contains information licensed under the
+                  Open Government Licence – Canada.
+                </li>
+                <li>
+                  United States 3DEP (formerly NED) and global GMTED2010 and
+                  SRTM terrain data courtesy of the U.S. Geological Survey.
+                </li>
+                <li>
+                  ArcticDEM terrain data DEM(s) were created from DigitalGlobe,
+                  Inc., imagery and funded under National Science Foundation
+                  awards 1043681, 1559691, and 1542736.
+                </li>
+                <li>
+                  Australia terrain data © Commonwealth of Australia (Geoscience
+                  Australia) 2017.
+                </li>
+                <li>
+                  Austria terrain data © offene Daten Österreichs – Digitales
+                  Geländemodell (DGM) Österreich.
+                </li>
+                <li>
+                  Europe terrain data produced using Copernicus data and
+                  information funded by the European Union - EU-DEM layers.
+                </li>
+                <li>
+                  Global ETOPO1 terrain data U.S. National Oceanic and
+                  Atmospheric Administration.
+                </li>
+                <li>
+                  Mexico terrain data source INEGI, Continental relief, 2016.
+                </li>
+                <li>
+                  New Zealand terrain data Copyright 2011 Crown copyright (c)
+                  Land Information New Zealand and the New Zealand Government
+                  (All rights reserved).
+                </li>
+                <li>Norway terrain data © Kartverket.</li>
+                <li>
+                  United Kingdom terrain data © Environment Agency copyright
+                  and/or database right 2015. All rights reserved.
+                </li>
+              </ul>
+            </details>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer>
+      <a href="../">Sun Ledger</a
+      ><a href="https://coolcode.ca/report/?tool=sunledger">Report an issue</a>
+    </footer>
+  </body>
+</html>

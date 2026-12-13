@@ -114,6 +114,37 @@ def main():
                 assert page.locator('#tilt-b').input_value() == '35'
                 assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
                 assert not errors, errors
+                page.get_by_role('link', name='Terrain sunrise').click()
+                page.locator('#months button').first.wait_for()
+                assert page.locator('#place').input_value() == 'banff'
+                assert page.locator('#months button').count() == 12
+                assert page.locator('#tr').inner_text() > page.locator('#fr').inner_text()
+                assert page.locator('#ts').inner_text() < page.locator('#fs').inner_text()
+                assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
+                page.click('#high')
+                assert 'Direct sun' in page.inner_text('#instant')
+                page.click('#last')
+                page.select_option('#place', 'langley')
+                page.locator('#months button').nth(5).click()
+                assert 'place=langley' in page.url and '-06-21' in page.url
+                page.reload()
+                page.locator('#months button').first.wait_for()
+                assert page.locator('#place').input_value() == 'langley'
+                assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
+                page.screenshot(path=str(screenshots / 'terrain-mobile.png'), full_page=True)
+                page.set_viewport_size({'width':1280,'height':980})
+                page.route('**/weatherarchive/climate/cities/places.json', lambda r: r.fulfill(json=[[6049429,'Langley',49.10107,-122.65883,'CA','British Columbia']]))
+                page.route('https://s3.amazonaws.com/elevation-tiles-prod/**', lambda r: r.abort())
+                page.click('#other')
+                page.fill('#query','Langley')
+                page.locator('#matches').select_option(index=1)
+                assert float(page.locator('#lat').input_value()) == 49.10107
+                page.click('#load')
+                page.get_by_text('Could not load the full terrain', exact=False).wait_for()
+                assert 'Langley' in page.inner_text('#point')
+                page.click('#other')
+                page.screenshot(path=str(screenshots / 'terrain.png'), full_page=True)
+                assert not errors, errors
                 browser.close()
             print("Browser checks passed: month, year, benchmark, source rows and mobile chart")
         finally:

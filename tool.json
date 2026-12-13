@@ -1,7 +1,7 @@
 {
   "id": "sunledger",
   "title": "Sun Ledger",
-  "description": "Compare Canadian solar energy and worldwide daylight, or see how panel direction, tilt and capacity change monthly rooftop electricity.",
+  "description": "Compare Canadian solar energy, worldwide daylight and rooftop electricity. Find when the Sun clears the local terrain.",
   "category": "field-kit",
   "tags": [
     "solar energy",
@@ -25,7 +25,13 @@
     "rooftop solar",
     "panel tilt",
     "panel orientation",
-    "solar production"
+    "solar production",
+    "horizon",
+    "terrain",
+    "mountains",
+    "Banff",
+    "sunrise time",
+    "mountain shadow"
   ],
   "icon": "lightbulb",
   "url": "/sunledger/",
@@ -34,7 +40,7 @@
   "access": "browser",
   "data_info": {
     "mode": "mixed",
-    "detail": "Monthly NASA POWER energy, live SunriseSunset.io daylight at GeoNames locations and fixed 2005–2023 PVGIS rooftop estimates.",
+    "detail": "NASA POWER monthly energy, SunriseSunset.io daylight, PVGIS rooftop and horizon profiles, and optional Mapzen terrain tiles.",
     "cadence": "Monthly",
     "probes": [
       {

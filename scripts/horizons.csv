@@ -1,0 +1,40 @@
+id,name,region,lat,lon,zone
+banff,Banff,AB,51.1784,-115.5708,America/Edmonton
+canmore,Canmore,AB,51.089,-115.359,America/Edmonton
+jasper,Jasper,AB,52.873,-118.082,America/Edmonton
+calgary,Calgary,AB,51.05,-114.07,America/Edmonton
+edmonton,Edmonton,AB,53.547,-113.493,America/Edmonton
+langley,Langley,BC,49.15,-122.66,America/Vancouver
+vancouver,Vancouver,BC,49.2827,-123.1207,America/Vancouver
+victoria,Victoria,BC,48.4284,-123.3656,America/Vancouver
+whistler,Whistler,BC,50.1163,-122.9574,America/Vancouver
+squamish,Squamish,BC,49.7016,-123.1558,America/Vancouver
+hope,Hope,BC,49.3795,-121.4417,America/Vancouver
+chilliwack,Chilliwack,BC,49.1579,-121.9515,America/Vancouver
+kelowna,Kelowna,BC,49.888,-119.496,America/Vancouver
+kamloops,Kamloops,BC,50.676,-120.339,America/Vancouver
+revelstoke,Revelstoke,BC,50.998,-118.195,America/Vancouver
+nelson,Nelson,BC,49.493,-117.295,America/Vancouver
+princegeorge,Prince George,BC,53.917,-122.749,America/Vancouver
+winnipeg,Winnipeg,MB,49.90,-97.14,America/Winnipeg
+fredericton,Fredericton,NB,45.9636,-66.6431,America/Moncton
+stjohns,St. John’s,NL,47.562,-52.713,America/St_Johns
+yellowknife,Yellowknife,NT,62.454,-114.371,America/Yellowknife
+halifax,Halifax,NS,44.65,-63.58,America/Halifax
+iqaluit,Iqaluit,NU,63.746,-68.517,America/Iqaluit
+ottawa,Ottawa,ON,45.422,-75.698,America/Toronto
+toronto,Toronto,ON,43.65,-79.38,America/Toronto
+thunderbay,Thunder Bay,ON,48.38,-89.247,America/Toronto
+charlottetown,Charlottetown,PE,46.238,-63.132,America/Halifax
+montreal,Montréal,QC,45.5,-73.57,America/Toronto
+quebec,Québec,QC,46.813,-71.208,America/Toronto
+regina,Regina,SK,50.445,-104.618,America/Regina
+saskatoon,Saskatoon,SK,52.133,-106.67,America/Regina
+whitehorse,Whitehorse,YT,60.7212,-135.0568,America/Whitehorse
+glasgow,Glasgow,Scotland,55.86515,-4.25763,Europe/London
+edinburgh,Edinburgh,Scotland,55.9533,-3.1883,Europe/London
+chamonix,Chamonix,France,45.9237,6.8694,Europe/Paris
+innsbruck,Innsbruck,Austria,47.2692,11.4041,Europe/Vienna
+santiago,Santiago,Chile,-33.4489,-70.6693,America/Santiago
+tokyo,Tokyo,Japan,35.6762,139.6503,Asia/Tokyo
+queenstown,Queenstown,New Zealand,-45.0312,168.6626,Pacific/Auckland

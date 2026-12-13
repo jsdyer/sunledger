@@ -392,3 +392,8 @@ footer span {
 .views { display:flex; flex-wrap:wrap; gap:.3rem; border-bottom:1px solid var(--line); padding:.75rem 0 }
 .views a { padding:.5rem .8rem; border-radius:.4rem; font-size:.93rem; font-weight:600 }
 .views a[aria-current], .views a:hover { color:var(--paper); background:var(--ink); text-decoration:none }
+
+@media (max-width: 490px) {
+  .views a {font-size:.82rem; padding:.5rem .35rem;}
+  .views {gap:.2rem .35rem;}
+}

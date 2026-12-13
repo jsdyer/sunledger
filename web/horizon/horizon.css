@@ -1,0 +1,237 @@
+.mast {
+  padding: 1.25rem 0 1rem;
+}
+h1 {
+  font-size: clamp(2.45rem, 5vw, 4.7rem);
+}
+.mark {
+  font-size: 5rem;
+}
+.mast p {
+  font-size: 1.16rem;
+}
+#tool button,
+#tool input:not([type="range"]) {
+  color: var(--ink);
+  background: #fffcf4;
+  border: 1px solid #8b948a;
+  min-height: 42px;
+  font: inherit;
+  border-radius: 4px;
+  padding: 0.45rem 0.7rem;
+}
+#tool input:not([type="range"]) {
+  display: block;
+  margin-top: 0.28rem;
+  font-size: 0.96rem;
+}
+#tool button {
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 550;
+}
+#tool button:hover,
+#tool .load {
+  background: var(--ink);
+  color: var(--paper);
+}
+#tool button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+#tool #other {
+  color: var(--east);
+  border-color: var(--east);
+  background: transparent;
+}
+#other[aria-expanded="true"] {
+  text-decoration: underline;
+}
+#tool .controls {
+  align-items: end;
+}
+.buttons {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+#custom {
+  background: var(--wash);
+  padding: 1rem;
+}
+.fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  align-items: end;
+  margin-top: 1rem;
+}
+.fields label:nth-child(2) {
+  grid-column: 2/-1;
+}
+.fields :is(input, select) {
+  width: 100%;
+  min-width: 0;
+}
+#notice,
+#message {
+  font-weight: 600;
+  color: var(--west);
+}
+#notice:empty,
+#message:empty {
+  display: none;
+}
+#point {
+  margin: 1rem 0 0;
+  letter-spacing: 0.025em;
+}
+#tool .spread {
+  grid-template-columns: minmax(0, 2.2fr) minmax(19rem, 1fr);
+  padding: 1rem 0 1.6rem;
+  gap: 2rem;
+}
+#viz {
+  min-width: 0;
+}
+#headline {
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+}
+.legend {
+  margin-top: 0.8rem;
+}
+#path {
+  display: block;
+  width: 100%;
+  height: clamp(220px, 24vw, 308px);
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+#cursor {
+  width: 100%;
+  margin: 0;
+  accent-color: var(--west);
+  min-height: 30px;
+}
+#instant {
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+  margin: 0.25rem 0 1rem;
+}
+#tool .reading {
+  display: block;
+  align-self: start;
+  padding: 1.1rem;
+}
+#dayHeading {
+  font-size: 2rem;
+}
+.times {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 1fr;
+  gap: 0.25rem;
+  align-items: baseline;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.9rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.times span:first-child {
+  text-align: left;
+}
+.times strong {
+  font: 600 clamp(1rem, 1.6vw, 1.4rem)/1.12 var(--serif);
+}
+.times strong:last-child {
+  color: var(--east);
+}
+#delta {
+  margin: 0.8rem 0;
+}
+.links {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+}
+#months {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 0.3rem;
+  margin-top: 0.8rem;
+}
+#tool #months button {
+  padding: 0.6rem 0.15rem;
+  font-size: 0.86rem;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+}
+#tool #months button[aria-pressed="true"],
+#tool #months button:hover {
+  border-color: var(--ink);
+  background: var(--wash);
+}
+#months small {
+  display: block;
+}
+#months i {
+  height: 5rem;
+  width: 48%;
+  display: flex;
+  align-items: stretch;
+  justify-content: flex-end;
+  flex-direction: column;
+  gap: 0;
+  margin: 0.5rem auto;
+}
+#months i b {
+  background: var(--east);
+}
+#months i span {
+  background: #c47533;
+}
+.methods li {
+  font-size: 0.83rem;
+}
+@media (max-width: 920px) {
+  #tool .spread {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+  #months {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  #tool .reading {
+    max-width: none;
+  }
+  .fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .fields label:nth-child(-n + 2) {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 490px) {
+  #tool .controls label,
+  #tool .controls input,
+  #tool .controls select {
+    width: 100%;
+    min-width: 0;
+  }
+  .fields {
+    grid-template-columns: 1fr;
+  }
+  #tool .controls {
+    gap: 0.5rem;
+  }
+  #months {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  #tool .reading {
+    padding: 0.8rem;
+  }
+  #tool .buttons button {
+    font-size: 0.83rem;
+    padding: 0.4rem 0.5rem;
+  }
+}
