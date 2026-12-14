@@ -247,3 +247,16 @@ h1 {
 #annual-note{font-variant-numeric:tabular-nums;font-weight:bold;margin:.35rem 0 .75rem}
 #annual .buttons{display:flex;flex-wrap:wrap}
 #tool #open-day{color:white;background:#124a41}
+#tool .links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .55rem;
+}
+.skyline-hop {
+  border-top: 1px solid var(--line, #b6b2a3);
+  margin-top: 1rem;
+  padding-top: 1rem;
+}
+.skyline-hop a { font-weight: 700; }
+.skyline-hop .tip { margin: .35rem 0 0; }

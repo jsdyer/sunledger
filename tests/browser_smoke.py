@@ -2,6 +2,8 @@
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+import json
+from urllib.parse import parse_qs, urlsplit
 import os
 import shutil
 import tempfile
@@ -121,6 +123,13 @@ def main():
                 assert page.locator('#tr').inner_text() > page.locator('#fr').inner_text()
                 assert page.locator('#ts').inner_text() < page.locator('#fs').inner_text()
                 assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
+                with page.expect_download() as file:
+                    page.click('#save-skyline')
+                profile=json.loads(file.value.path().read_text())
+                assert profile["samples"][12] == [90,13.4]
+                link=page.get_attribute('#orion','href')
+                assert link.startswith('https://coolcode.ca/skygeometry/#')
+                assert json.loads(parse_qs(urlsplit(link).fragment)['skyline'][0]) == profile
                 page.click('#scan summary')
                 page.wait_for_selector('#annual-day')
                 assert page.locator('#annual-bars span').count() in (365,366)

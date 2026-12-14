@@ -1,3 +1,4 @@
+import { skyline, orionLink } from "./skyline.mjs";
 import { dailyTotals, highlights, calculate, dateAt, timeAt, validDay } from "./model.mjs";
 import { extent, pickMinute, plot } from "./chart.mjs";
 import { custom } from "./terrain.mjs";
@@ -279,6 +280,13 @@ function loadDay(day) {
     $("share").href = url.href;
   }
   $("share").hidden = !place.id;
+  $("orion").href = orionLink(place, edition, day);
+  set("orion", place.id
+    ? "Try Orion over " + place.name + " in Sky Geometry"
+    : "Open Sky Geometry to load this file");
+  set("skyline-note", place.id
+    ? "See if the ridge blocks the Orion Nebula that evening. The link includes the full 48-point skyline."
+    : "The skyline file includes your exact coordinates and 360 terrain heights. Open it locally to check a star or nebula against this ridge.");
   history.replaceState(null, "", url);
   const loc =
     place.lat.toFixed(4) +
@@ -502,6 +510,16 @@ async function init() {
   $("last").onclick = () => cursor(Math.floor(result.visible.last));
   $("high").onclick = () => cursor(result.peak);
   $("save").onclick = save;
+  $("save-skyline").onclick = () => {
+    const data = skyline(place, place.id ? edition : ranCustom);
+    const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2) + "\n"],
+      { type: "application/json" }));
+    const a = el("a");
+    a.download = "sunledger-" + (place.id || "custom") + "-skyline.json";
+    a.href = url;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  };
   $("other").setAttribute("aria-controls", "custom");
   $("other").setAttribute("aria-expanded", "false");
   $("other").onclick = openCustom;
