@@ -77,8 +77,20 @@ def main():
                 assert page.locator('#first').input_value() == 'Winnipeg'
                 # Offline fixture for a year, a directory outage and a replacement city.
                 import datetime
+                day_calls=[]
                 def days(route):
-                    times=[dict(date=str(datetime.date(2026,1,1)+datetime.timedelta(days=i)),
+                    query=parse_qs(urlsplit(route.request.url).query)
+                    if 'date' in query:
+                        day_calls.append((query['lat'][0],query['date'][0]))
+                        # A mismatched date must clear the comparison.
+                        row=dict(date='2007-02-19',sunrise='08:22:07',sunset='18:07:05',day_length='9:44:58')
+                        route.fulfill(json=dict(status='OK',results=row),headers={'Access-Control-Allow-Origin':'*'})
+                        return
+                    year=int(query['date_start'][0][:4])
+                    if year==2007 and query['lat']==['60.71611']:
+                        route.fulfill(status=503,body='',headers={'Access-Control-Allow-Origin':'*'})
+                        return
+                    times=[dict(date=str(datetime.date(year,1,1)+datetime.timedelta(days=i)),
                                 sunrise='08:00:00',sunset='16:00:00',day_length='8:00:00')
                            for i in range(365)]
                     route.fulfill(json=dict(status='OK',results=times),headers={'Access-Control-Allow-Origin':'*'})
@@ -91,6 +103,27 @@ def main():
                 page.get_by_text('June 21',exact=True).click()
                 assert 'Edinburgh' in page.inner_text('#cards')
                 assert 'day=2026-06-21' in page.url
+                base=f"http://127.0.0.1:{server.server_port}/example-tool/daylight/"
+                target=base+'?a=6180550&b=6185377&day=2007-02-19'
+                page.goto(target)
+                page.locator('#lead').wait_for(timeout=5000)
+                assert day_calls==[('60.71611','2007-02-19')]
+                assert 'Whitehorse' in page.inner_text('#lead') and 'Yellowknife' in page.inner_text('#cards')
+                assert 'only' in page.inner_text('#status')
+                assert not any(page.locator('#'+i).is_visible() for i in ('plot','slider','change','download'))
+                assert page.locator('#share').get_attribute('href')=='?a=6180550&b=6185377&day=2007-02-19'
+                page.fill('#date','2007-02-20')
+                page.wait_for_function("document.getElementById('status').textContent.includes('unavailable for Whitehorse')",timeout=5000)
+                assert page.locator('#results').is_hidden()
+                page.fill('#date','2026-02-19')
+                page.locator('#slider').wait_for(timeout=5000)
+                assert page.locator('#download').is_visible()
+                page.goto(target.replace('2007-02-19','2007-02-29'))
+                page.wait_for_function("document.getElementById('status').textContent.includes('valid date')",timeout=5000)
+                assert page.locator('#results').is_hidden()
+                page.goto(target.replace('6180550','999999999'))
+                page.wait_for_function("document.getElementById('status').textContent.includes('could not find')",timeout=5000)
+                assert page.locator('#results').is_hidden()
                 assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
                 assert not errors, errors
                 page.get_by_role('link', name='Rooftop solar').click()

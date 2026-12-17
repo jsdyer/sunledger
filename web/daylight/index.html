@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="./day.css">
 <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
-<script type="module" src="./app.mjs"></script>
+<script type="module" src="./app.mjs?v=day2"></script>
 </head>
 <body data-tool-id="sunledger">
 <a class="skip" href="#main">Skip to comparison</a>
@@ -30,6 +30,7 @@
 <section id="results" hidden>
   <h2 id="lead" aria-live="polite"></h2>
   <div class="pair" id="cards"></div>
+  <div id="year">
   <div class="scale"><b>Hours of daylight</b><span id="dateText"></span></div>
   <div class="chart"><div id="scale"><span>24</span><span>18</span><span>12</span><span>6</span><span>0</span></div><div>
   <svg id="plot" viewBox="0 0 730 240" preserveAspectRatio="none" role="img" aria-label="Day length in hours, from January through December"></svg>
@@ -37,8 +38,9 @@
   <div id="months" aria-hidden="true"></div></div></div>
   <div class="examples" id="jumps"></div>
   <p id="change"></p>
+  </div>
   <div class="examples"><a href="./" id="share">Link to this comparison</a><button id="download">Save daily hours as CSV</button></div>
 </section>
 <p class="tip">Times use the local clock in each city. A daylight hour can be cloudy. Polar night counts as zero hours and midnight sun as 24. Buildings and nearby hills may obscure the Sun.</p>
-<p class="tip">City search stays here. This view sends city coordinates and the requested year to <a href="https://sunrisesunset.io/">SunriseSunset.io</a> for calculated solar times. City data adapted from <a href="https://www.geonames.org/">GeoNames</a> via <a href="/weatherarchive/climate/cities/">Weather Archive</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p class="tip">City search stays here. This view sends city coordinates and the requested year or date to <a href="https://sunrisesunset.io/">SunriseSunset.io</a> for calculated solar times. City data adapted from <a href="https://www.geonames.org/">GeoNames</a> via <a href="/weatherarchive/climate/cities/">Weather Archive</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
 </main></body></html>

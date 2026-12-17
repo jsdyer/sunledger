@@ -1,4 +1,4 @@
-import {iso,norm,label,requests,readYear,duration,crossings} from './model.mjs';
+import {iso,norm,label,requests,readYear,dayRequest,readDay,duration,crossings} from './model.mjs?v=day2';
 const $ = id=>document.getElementById(id);
 const node=(tag,t)=>Object.assign(document.createElement(tag),{textContent:t});
 const today=new Date();
@@ -11,13 +11,15 @@ const fallback=[
  [6324729,'Halifax',44.64269,-63.57688,'CA','Nova Scotia'],
  [2147714,'Sydney',-33.86785,151.20732,'AU','New South Wales'],
  [184745,'Nairobi',-1.28333,36.81667,'KE','Nairobi County'],
+ [6180550,'Whitehorse',60.71611,-135.05375,'CA','Yukon'],
+ [6185377,'Yellowknife',62.45411,-114.37248,'CA','Northwest Territories'],
  [3133895,'Tromsø',69.6489,18.95508,'NO','Troms']
 ];
 let cities=new Map(fallback.map(c=>[c[0],c])),index=[],pair,series,cursor,generation=0;
 const memo=new Map();
 const date=$('date');
 date.value=params.get('day')||'';
-if(!date.value || !valid()) date.value=iso(new Date(today.getTime()-60000*today.getTimezoneOffset()));
+if(!params.has('day')) date.value=iso(new Date(today.getTime()-60000*today.getTimezoneOffset()));
 function valid(){return /^\d{4}-\d\d-\d\d$/.test(date.value) && Number(date.value.slice(0,4))>=100;}
 const format = day=>new Date(day+'T12:00Z').toLocaleDateString('en-CA',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
 function search(i){
@@ -30,6 +32,12 @@ function search(i){
   $('status').textContent=rows.length>100?'First 100 matches. Add a province or country code to narrow the list.':'';
 }
 function choose(ids){
+  if(ids.some(id=>id!==null) && !ids.every(id=>/^\d+$/.test(id)&&cities.has(Number(id)))){
+    generation++;
+    $('results').hidden=true;
+    $('status').textContent='This link has a city we could not find. Choose two cities or try one of the pairs above.';
+    return;
+  }
   ids.forEach((id,i)=>{
     const c=cities.get(Number(id))||fallback[i];
     $('q'+i).value=c[1];
@@ -59,6 +67,21 @@ async function load(city,y){
   memo.set(k,rows);
   return rows;
 }
+async function forDate(city,day,run){
+  // A full year can be unavailable even when the service has the selected date.
+  // Reuse a valid annual series and retry only the city whose year failed.
+  try{
+    return await load(city,Number(day.slice(0,4)));
+  }catch{
+    if(run!==generation)return [];
+    $('status').textContent='The full year is unavailable. Checking '+format(day)+'…';
+    const data=await get(dayRequest(city,day));
+    if(data.status!=='OK')throw Error('Day unavailable');
+    const result=readDay(data.results,day);
+    if(result.seconds===null)throw Error('Missing day length');
+    return [result];
+  }
+}
 async function compare(){
   const run=++generation;
   const next=[0,1].map(i=>cities.get(Number($('s'+i).value)));
@@ -67,18 +90,29 @@ async function compare(){
     $('status').textContent='Select two different cities and a valid date with a four-digit year.';
     return;
   }
-  const day=date.value,y=Number(day.slice(0,4));
+  const day=date.value;
   $('status').textContent='Looking up daylight in '+next.map(c=>c[1]).join(' and ')+'…';
-  try{
-    const data=await Promise.all(next.map(c=>load(c,y)));
-    if(run!==generation)return;
-    pair=next;series=data;
+  const replies=await Promise.allSettled(next.map(c=>forDate(c,day,run)));
+  if(run!==generation)return;
+  const missing=next.filter((c,i)=>replies[i].status!=='fulfilled');
+  if(missing.length){
+    $('status').textContent='Daylight was unavailable for '+missing.map(c=>c[1]).join(' and ')+' on '+format(day)+'. Choose Compare to retry.';
+    return;
+  }
+  pair=next;
+  const data=replies.map(r=>r.value);
+  const full=data.every(rows=>rows.length>1);
+  $('year').hidden=$('download').hidden=!full;
+  $('results').hidden=false;
+  if(full){
+    series=data;
     $('status').textContent='';
-    $('results').hidden=false;
     plot();
     show(series[0].findIndex(d=>d.date===day));
-  }catch{
-    if(run===generation)$('status').textContent='Daylight times could not be loaded for both cities. Try Compare again, or choose another year.';
+  }else{
+    series=null;
+    $('status').textContent='Showing '+format(day)+' only. SunriseSunset.io could not supply both full years. Choose Compare to retry the annual chart.';
+    display(data.map(rows=>rows.find(r=>r.date===day)));
   }
 }
 function svg(tag,attrs){
@@ -119,6 +153,15 @@ function show(i){
   $('slider').setAttribute('aria-valuetext',format(date.value));
   $('dateText').textContent=format(date.value);
   cursor.setAttribute('x1',x(i));cursor.setAttribute('x2',x(i));
+  const names=display(rows);
+  const k=i+7<series[0].length?7:-7;
+  $('change').textContent=(k>0?'Over the next week, ':'Over the past week, ')+series.map((list,j)=>{
+    const a=list[i].seconds,b=list[i+k].seconds;
+    const delta=(b-a)*Math.sign(k);
+    return names[j]+(a===null||b===null?' has missing times':Math.abs(delta)<30?' changes by less than a minute':(delta>0?' gains ':' loses ')+duration(delta));
+  }).join(' and ')+'.';
+}
+function display(rows){
   const names=pair.map(c=>pair[0][1]===pair[1][1]?label(c):c[1]);
   const diff=rows[0].seconds-rows[1].seconds;
   $('lead').textContent=rows.some(r=>r.seconds===null)?'One or both day lengths are missing.':
@@ -130,15 +173,10 @@ function show(i){
       node('span',r.polar||'Sunrise '+r.rise+' · Sunset '+r.set));
     return a;
   }));
-  const k=i+7<series[0].length?7:-7;
-  $('change').textContent=(k>0?'Over the next week, ':'Over the past week, ')+series.map((list,j)=>{
-    const a=list[i].seconds,b=list[i+k].seconds;
-    const delta=(b-a)*Math.sign(k);
-    return names[j]+(a===null||b===null?' has missing times':Math.abs(delta)<30?' changes by less than a minute':(delta>0?' gains ':' loses ')+duration(delta));
-  }).join(' and ')+'.';
   const q=new URLSearchParams({a:pair[0][0],b:pair[1][0],day:date.value});
   $('share').href='?'+q;
   history.replaceState(null,'','?'+q);
+  return names;
 }
 $('slider').oninput=e=>show(Number(e.target.value));
 $('plot').onclick=e=>{
@@ -160,7 +198,7 @@ async function init(){
     if(!Array.isArray(data)||data.length<1000)throw Error();
     for(const c of data)if(Array.isArray(c)&&Number.isInteger(c[0])&&typeof c[1]==='string'&&Number.isFinite(c[2])&&Number.isFinite(c[3]))cities.set(c[0],c);
     $('cities').textContent=cities.size.toLocaleString('en-CA')+' places. Type a city and check the region in the list before comparing.';
-  }catch{$('cities').textContent='The full city index is unavailable. The eight example cities still work.';}
+  }catch{$('cities').textContent='The full city index is unavailable. The ten saved city choices remain available.';}
   index=[...cities.values()].map(c=>[norm(label(c)),c]);
   for(const i of [0,1]){
     $('q'+i).oninput=()=>{generation++;$('results').hidden=true;search(i);};
@@ -170,6 +208,10 @@ async function init(){
   $('go').onclick=compare;
   date.onchange=compare;
   for(const b of document.querySelectorAll('[data-pair]'))b.onclick=()=>choose(b.dataset.pair.split(','));
+  if(['a','b','day'].some(k=>params.getAll(k).length>1)){
+    $('status').textContent='This link contains more than one choice for a city or date. Select a single pair and day to compare.';
+    return;
+  }
   choose([params.get('a'),params.get('b')]);
 }
 init();

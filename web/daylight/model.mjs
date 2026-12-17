@@ -14,14 +14,22 @@ export function readYear(rows,year){
   const day=Date.UTC(year,0,1);
   if(rows.length!==(Date.UTC(year+1,0,1)-day)/86400000) throw Error('Missing dates');
   return rows.map((r,i)=>{
-    if(r.date!==iso(new Date(day+i*86400000))) throw Error('Unexpected date');
-    const match=/^(\d{1,2}):([0-5]\d):([0-5]\d)$/.exec(r.day_length);
-    const polar=r.sun_status==='polar_night'?'Polar night':r.sun_status==='midnight_sun'?'Midnight sun':'';
-    const seconds=polar?(polar==='Midnight sun'?86400:0):match?3600*Number(match[1])+60*Number(match[2])+Number(match[3]):null;
-    if(seconds>86400) throw Error('Invalid day length');
-    const clock=t=>/^\d\d:\d\d:\d\d$/.test(t)?t.slice(0,5):'—';
-    return {date:r.date,seconds,polar,rise:clock(r.sunrise),set:clock(r.sunset)};
+    return readDay(r,iso(new Date(day+i*86400000)));
   });
+}
+export function dayRequest(city,day){
+  return 'https://api.sunrisesunset.io/json?'+new URLSearchParams({
+    lat:city[2],lng:city[3],date:day,time_format:'24'
+  });
+}
+export function readDay(r,day){
+  if(!r || r.date!==day) throw Error('Unexpected date');
+  const match=typeof r.day_length==='string'?/^(\d{1,2}):([0-5]\d):([0-5]\d)$/.exec(r.day_length):null;
+  const polar=r.sun_status==='polar_night'?'Polar night':r.sun_status==='midnight_sun'?'Midnight sun':'';
+  const seconds=polar?(polar==='Midnight sun'?86400:0):match?3600*Number(match[1])+60*Number(match[2])+Number(match[3]):null;
+  if(seconds>86400) throw Error('Invalid day length');
+  const clock=t=>typeof t==='string'&&/^(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d$/.test(t)?t.slice(0,5):'—';
+  return {date:r.date,seconds,polar,rise:clock(r.sunrise),set:clock(r.sunset)};
 }
 export function duration(s){
   if(s===null) return 'Unavailable';
