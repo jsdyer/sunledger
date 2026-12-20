@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { annualDaily, baseline, format, seriesFor } from '../web/model.mjs';
+import { annualDaily, baseline, format, monthChoices, seriesFor } from '../web/model.mjs';
 
 const snapshot = JSON.parse(
   readFileSync(new URL('../web/data/solar.json', import.meta.url)),
@@ -34,4 +34,11 @@ test('annual energy weights February by its actual length in leap years', () => 
     ...Array(4).fill(i === 1 ? 10 : 0),
   ]);
   assert.deepEqual(annualDaily(rows, 2024), Array(4).fill(290 / 366));
+});
+
+test('month shortcuts use absolute all-sky differences and skip missing data', () => {
+  const rows = [[2, 9, 2.4, 9], null, [1, 3, 1, 12], [0, 1, 1, 2], [2, 0, 1, 0]];
+  assert.deepEqual(monthChoices(rows, 2), {closest: 2, widest: 3, earlier: 0, later: 3});
+  assert.deepEqual(monthChoices([null, rows[0]], 1), {closest: 1, widest: 1, earlier: -1, later: -1});
+  assert.deepEqual(monthChoices([null], 0), {closest: -1, widest: -1, earlier: -1, later: -1});
 });

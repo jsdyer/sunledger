@@ -6,7 +6,8 @@
     <meta name="description" content="{{DESCRIPTION}}" />
     <title>Monthly Solar Energy by Canadian City · CoolCode</title>
     <link rel="stylesheet" href="./style.css" />
-    <script type="module" src="./app.mjs"></script>
+    <link rel="stylesheet" href="./almanac.css" />
+    <script type="module" src="./app.mjs?v=solar-dial"></script>
   <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 <link rel="canonical" href="https://coolcode.ca/sunledger/">
 </head>
@@ -15,19 +16,21 @@
     <header>
       <nav>
         <a href="https://coolcode.ca/">← CoolCode</a
-        ><a href="{{SOURCE_URL}}">Project source ↗</a>
+        ><a href="{{SOURCE_URL}}">Project source <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path stroke="currentColor" stroke-width="1.6" fill="none" d="M1 11L10 2M2 2H10V10"/></svg></a>
       </nav>
     </header>
     <main id="main">
-      <div class="views"><a href="./" aria-current="page">Canadian solar energy</a><a href="./cities/">City profiles</a><a href="./daylight/">Daylight worldwide</a><a href="./rooftop/">Rooftop solar</a><a href="./horizon/">Terrain sunrise</a></div>
       <div class="mast">
-        <div>
+        <div class="intro">
           <h1>{{TITLE}}</h1>
-          <p>How much solar energy reaches your city in winter? Choose two Canadian cities and a month to compare sunlight reaching a horizontal square metre.</p>
+          <p>How much sunlight reaches a square metre of level ground? Compare monthly solar energy in two Canadian cities.</p>
         </div>
-        <div class="mark" aria-hidden="true">☀</div>
+        <div class="sun-dial">
+          <div class="sun-art" aria-hidden="true"></div>
+          <div id="months" role="group" aria-label="Choose a month"></div>
+        </div>
       </div>
-
+      <div class="views"><a href="./" aria-current="page">Canadian solar energy</a><a href="./cities/">City profiles</a><a href="./daylight/">Daylight worldwide</a><a href="./rooftop/">Rooftop solar</a><a href="./horizon/">Terrain sunrise</a></div>
       <p id="load" role="status">Loading the NASA POWER record…</p>
       <noscript
         >Enable JavaScript for the comparison or read the
@@ -35,10 +38,23 @@
       >
       <div id="work" hidden>
         <div class="controls">
-          <label>First city<select id="first"></select></label>
-          <label>Second city<select id="second"></select></label>
+          <label><span><i class="west"></i> First city</span><select id="first"></select></label>
+          <label><span><i class="east"></i> Second city</span><select id="second"></select></label>
           <label>Comparison period<select id="period"></select></label>
-          <label>Inspect month<select id="month"></select></label>
+          <div class="month-field">
+            <label for="month">Inspect month</label>
+            <div class="stepper">
+              <button id="prev-month" type="button" aria-label="Earlier available month" title="Earlier available month">‹</button>
+              <select id="month"></select>
+              <button id="next-month" type="button" aria-label="Later available month" title="Later available month">›</button>
+            </div>
+          </div>
+        </div>
+        <div class="shortcuts">
+          <div class="gaps" role="group" aria-label="Compare absolute differences in daily all-sky energy">
+            <button type="button" id="closest">Closest match <strong></strong></button>
+            <button type="button" id="widest">Largest gap <strong></strong></button>
+          </div>
           <label class="switch"
             ><input id="benchmark" type="checkbox" checked /> Show clear-sky
             benchmark</label
@@ -58,8 +74,7 @@
             <p class="axis">Daily energy · kWh/m²/day</p>
             <div id="chart"></div>
             <p class="tip">
-              Select a month on the chart or use the month menu to see its
-              values.
+              Select a month on the chart. The shortcuts compare the absolute difference in daily all-sky energy across available months.
             </p>
           </section>
           <section class="reading" aria-labelledby="chosen">
@@ -79,6 +94,7 @@
             <p id="difference" aria-live="polite"></p>
           </section>
         </div>
+        <p class="trust" data-coolcode-commitments>No CoolCode account · No ads · <a href="https://coolcode.ca/about/#our-commitments">How CoolCode works</a></p>
         <section class="records">
           <h2>Read the ledger</h2>
           <details>

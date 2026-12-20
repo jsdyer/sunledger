@@ -10,6 +10,8 @@ In Terrain sunrise, try Banff on December 21 and June 21. Open the year comparis
 Choose **Try Orion over Banff in Sky Geometry** to follow the nebula over the same ridge. **Save skyline JSON** exports the full circle of terrain heights for another target or a custom site.
 <!-- /coolcode:guide -->
 
+On the Canadian comparison, select a month on the sun dial, chart or menu. The arrows step through available months in the chosen period. **Closest match** and **Largest gap** use the absolute difference between the two unrounded all-sky means, in kWh/m²/day. They skip missing months and select the earliest month on a tie. The clear-sky benchmark has no effect on these shortcuts.
+
 ## Reading the chart
 
 The bars show all-sky surface shortwave energy, including the effects of clouds. Toggle the clear-sky markers to see POWER’s corresponding cloud-free estimates. Each city is represented by the NASA grid area at the coordinates shown on its profile. Both city selectors, month and period can be shared using the comparison URL. A rooftop installation also depends on tilt, shading, snow and panel efficiency.

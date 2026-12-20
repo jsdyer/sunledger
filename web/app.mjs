@@ -4,9 +4,10 @@ import {
   format,
   monthOf,
   months,
+  monthChoices,
   seriesFor,
   yearOf,
-} from './model.mjs';
+} from './model.mjs?v=solar-dial';
 
 const byId = (id) => document.getElementById(id);
 const colours = ['#a64820', '#246b65'];
@@ -49,6 +50,45 @@ function svgElement(tag, attributes, parent, text) {
   if (text !== undefined) node.textContent = text;
   parent.append(node);
   return node;
+}
+
+function chooseMonth(index) {
+  byId('month').value = index + 1;
+  byId('month').dispatchEvent(new Event('change'));
+}
+
+function createDial() {
+  months.forEach((name, index) => {
+    const angle = ((index + 0.5) / 12) * Math.PI;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = name.slice(0, 3);
+    button.setAttribute('aria-label', name);
+    button.style.left = (50 - 44 * Math.cos(angle)) + '%';
+    button.style.top = (101 - 90 * Math.sin(angle)) + '%';
+    button.addEventListener('click', () => chooseMonth(index));
+    byId('months').append(button);
+  });
+}
+
+function updateMonths(series, selected) {
+  const {closest, widest, earlier, later} = monthChoices(series, selected);
+  for (const [id, index] of Object.entries({
+    closest, widest, 'prev-month': earlier, 'next-month': later,
+  })) {
+    const button = byId(id);
+    button.disabled = index < 0;
+    button.onclick = index < 0 ? null : () => chooseMonth(index);
+    const label = button.querySelector('strong');
+    if (label) {
+      label.textContent = months[index] ?? '—';
+      button.classList.toggle('highlight', index === selected && index >= 0);
+    }
+  }
+  Array.from(byId('months').children).forEach((button, index) => {
+    button.disabled = !series[index];
+    button.setAttribute('aria-pressed', String(index === selected));
+  });
 }
 
 function drawChart(series, selected, showClear) {
@@ -172,11 +212,7 @@ function drawChart(series, selected, showClear) {
         ? `${months[index]} · ${cities[0]} ${format(row[0])}, ${cities[1]} ${format(row[2])} kWh/m²/day`
         : `${months[index]} · Not available`,
     );
-    hit.addEventListener('click', () => {
-      byId('month').value = index + 1;
-      render();
-      rememberSelection();
-    });
+    hit.addEventListener('click', () => chooseMonth(index));
   });
 }
 
@@ -227,6 +263,7 @@ function render() {
   byId('read-period').textContent = label;
   byId('chosen').textContent = months[index];
   byId('marker-key').hidden = !clear;
+  updateMonths(series, index);
   drawChart(series, index, clear);
   for (const [city, offset] of [
     ['first-energy', 0],
@@ -320,6 +357,7 @@ async function start() {
   byId('benchmark').addEventListener('change', render);
   byId('coverage').textContent =
     `${edition.count} paired months from ${edition.start.slice(0, 7)} through ${edition.end.slice(0, 7)}. Retrieved ${edition.retrieved}. The archive updates monthly. Annual means appear after both locations have all 12 months.`;
+  createDial();
   byId('load').hidden = true;
   byId('work').hidden = false;
   render();

@@ -1,0 +1,149 @@
+/* Canadian monthly comparison. The dial sits above the horizon of the chart. */
+:root {
+  --ink:#183e37;
+  --soft:#4b6056;
+  --line:#c6bea7;
+  --paper:#fffaf0;
+  --wash:#f0ead8;
+  --gold:#f5c261;
+}
+nav,main,footer {width:min(93%,75rem)}
+nav {padding:.53rem 0;font-weight:650}
+nav a:focus-visible {outline-color:var(--gold)}
+.mast {
+  display:grid;
+  grid-template-columns: minmax(0,1.1fr) minmax(0,1fr);
+  align-items:center;
+  padding:0;
+  border-bottom:2px solid;
+  gap:1.2rem;
+}
+.intro {padding:1rem 0}
+h1 {font-weight:700;font-size:clamp(3rem,6.6vw,5.8rem);letter-spacing:-.059em}
+.mast p {
+  max-width:45ch;
+  font:clamp(1rem,1.4vw,1.125rem)/1.4 system-ui,sans-serif;
+  margin:.55rem 0 0;
+}
+.sun-dial {
+  position:relative;
+  aspect-ratio:600/250;
+  width:100%;
+  max-width:35rem;
+  justify-self:end;
+  align-self:end;
+  margin-top:.45rem;
+  container-type:inline-size;
+}
+.sun-art {position:absolute;inset:0;background:url("./solar-calendar.svg") center bottom / contain no-repeat}
+button {
+  font:inherit;
+  background:var(--paper);
+  color:var(--ink);
+  border:1px solid var(--line);
+  cursor:pointer;
+}
+button:disabled {opacity:.52;cursor:default}
+#months button {
+  position:absolute;
+  transform:translate(-50%,-50%);
+  font-size:clamp(.72rem,3cqw,.98rem);
+  min-width:max(24px,7.8cqw);
+  line-height:1;
+  min-height:max(24px,7.8cqw);
+  padding:.15rem .04rem;
+  background:transparent;
+  border:1px solid transparent;
+  font-weight:680;
+  border-radius:50%;
+}
+/* Winter months sit on the dark hills at the edges of the calendar. */
+#months button:where(:first-child,:last-child) {background:var(--paper);opacity:1}
+#months button:where(:first-child,:last-child):disabled {color:#807c73}
+#months button:enabled:hover {background:#fed789;color:var(--ink)}
+#months button[aria-pressed=true] {background:var(--ink);color:var(--paper)}
+#months button:where(:first-child,:last-child)[aria-pressed=true] {background:var(--gold);color:var(--ink)}
+#months button:focus-visible {z-index:1}
+.views {border-bottom:1px solid var(--ink);gap:.15rem .6rem;padding:.3rem 0}
+.views a {border-radius:2px;text-decoration:none;padding:.5rem .75rem;font-size:.89rem}
+.views a[aria-current] {font-weight:700}
+.controls {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr)) minmax(12rem,.84fr) minmax(14.5rem,.95fr);
+  align-items:end;
+  gap:.9rem;
+  padding:1rem 0 .75rem;
+  border:none;
+}
+label {font-size:.9rem}
+.controls select {width:100%;font-size:1rem;font-weight:550}
+.month-field {min-width:0}
+.stepper {display:grid;grid-template-columns:2.5rem minmax(0,1fr) 2.5rem;margin-top:.28rem}
+.stepper select {margin-top:0;border-radius:0;text-align:center;padding-inline:.15rem}
+.stepper button {padding:0;background:var(--ink);color:white;font-size:1.55rem;line-height:1;border:none}
+#prev-month {border-radius:3px 0 0 3px}
+#next-month {border-radius:0 3px 3px 0}
+.stepper button:enabled:hover {background:#36675e}
+.stepper :focus-visible {z-index:1}
+.shortcuts,.gaps {display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.shortcuts {padding-bottom:.75rem;border-bottom:1px solid var(--line)}
+.gaps button {padding:.42rem .65rem;border-color:#c9a16c;border-radius:3px;font-size:.9rem}
+.gaps strong {margin-left:.38rem;color:#803811}
+.gaps button.highlight,.gaps button:enabled:hover {background:#ffebbb;border-color:#a15d19}
+.spread {padding:1rem 0 1.55rem;gap:1.55rem;grid-template-columns:minmax(0,2.5fr) minmax(16rem,1fr)}
+.spread h2 {font-size:clamp(1.75rem,3vw,2.25rem);font-weight:650}
+#period-note {margin:.35rem 0 .6rem}
+.legend {font-size:.9rem}
+.axis {margin-top:.8rem}
+.reading {background:#f6f0dd;border-top:4px solid #d59024;padding:1rem 1.2rem}
+.measure {margin:.2rem 0 .65rem}
+.city {padding:.45rem 0}
+.city strong {font-size:2.1rem}
+#first-energy {color:var(--west)}
+#second-energy {color:var(--east)}
+.trust {font-size:.86rem;color:var(--soft)}
+footer {flex-wrap:wrap;gap:.65rem}
+@media(max-width:64rem){
+  .views {gap:.2rem}
+  .views a {font-size:.86rem;padding:.42rem .5rem}
+  .controls {grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem 1rem}
+  .stepper {grid-template-columns:2.7rem minmax(0,1fr) 2.7rem}
+  .spread {gap:1rem}
+}
+@media(max-width:47rem){
+  .mast {display:block;padding-top:.8rem}
+  .intro {padding:0}
+  h1 {font-size:clamp(2.6rem,10vw,3rem)}
+  .mast p {font-size:.94rem;max-width:58ch;margin-top:.35rem}
+  .sun-dial {width:min(100%,24rem);margin:.15rem auto 0}
+  .views {display:grid;grid-template-columns:auto auto auto;gap:.06rem .25rem}
+  .views a {font-size:.8rem;padding:.4rem .23rem;text-align:center;line-height:1.18;text-decoration:underline}
+  .views a:first-child {grid-column:1/3;text-decoration:none}
+  .spread {grid-template-columns:minmax(0,1fr)}
+  .reading {grid-row:1}
+  .switch {margin-left:0}
+  .controls {padding:.72rem 0;gap:.5rem .6rem}
+  .controls select {padding-inline:.4rem}
+  .gaps {display:grid;width:100%;grid-template-columns:1fr 1fr}
+  .shortcuts {gap:.4rem;padding-bottom:.25rem}
+  .gaps button {font-size:.9rem;padding:.28rem .2rem}
+  .gaps strong {display:block;margin:0}
+  .methods {grid-template-columns:minmax(0,1fr)}
+  .city {overflow-wrap:anywhere}
+  .records {padding-top:1rem}
+}
+@media(max-width:34rem){
+  .controls{grid-template-columns:minmax(0,1fr)}
+  .controls>label,.month-field{grid-column:1/-1;display:grid;grid-template-columns:7rem minmax(0,1fr);align-items:center;gap:.25rem}
+  .controls>label select,.stepper{margin-top:0}
+  .stepper {grid-template-columns:2.25rem minmax(0,1fr) 2.25rem}
+  .controls select {font-size:.93rem}
+  .stepper select {padding-inline:0}
+  .reading {padding:.8rem}
+  label {font-size:.86rem}
+}
+@media(max-width:24rem){
+  .controls>label,.month-field {display:block}
+  #months button{font-size:.66rem;padding-inline:0}
+  .views a {font-size:.74rem}
+}

@@ -36,6 +36,18 @@ def main():
                 assert page.locator('#chosen').inner_text() == 'December'
                 assert page.locator('#first-energy').inner_text() == '0.68'
                 assert page.locator('#second-energy').inner_text() == '1.14'
+                assert page.locator('#months button').count() == 12
+                assert page.locator('#next-month').is_disabled()
+                page.locator('#widest').click()
+                assert page.inner_text('#chosen') == 'March' and 'month=3' in page.url
+                page.locator('#closest').click()
+                assert page.inner_text('#chosen') == 'June'
+                page.locator('#prev-month').click()
+                assert page.inner_text('#chosen') == 'May'
+                page.locator('#next-month').click()
+                assert page.inner_text('#months [aria-pressed=true]') == 'Jun'
+                page.locator('#months [aria-label="January"]').click()
+                assert page.locator('#prev-month').is_disabled()
                 page.locator('#month').select_option('6')
                 assert page.locator('#first-energy').inner_text() == '5.52'
                 assert page.locator('#second-energy').inner_text() == '5.53'
@@ -56,6 +68,11 @@ def main():
                 page.screenshot(path=str(screenshots / 'desktop.png'), full_page=True)
                 page.set_viewport_size({'width': 375, 'height': 812})
                 assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
+                page.locator('#months [aria-label="July"]').click()
+                assert page.inner_text('#chosen') == 'July'
+                page.reload()
+                page.wait_for_selector('#work')
+                assert page.inner_text('#chosen') == 'July'
                 page.locator('#chart rect[cursor]').nth(5).click()
                 assert page.locator('#chosen').inner_text() == 'June'
                 page.screenshot(path=str(screenshots / 'mobile.png'), full_page=True)

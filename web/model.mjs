@@ -42,3 +42,18 @@ export function annualDaily(rows, year) {
       totalDays,
   );
 }
+
+// Compare unrounded all-sky estimates only. Keep the first month in a tie.
+export function monthChoices(series, selected) {
+  let closest = -1, widest = -1, earlier = -1, later = -1;
+  let min = Infinity, max = -Infinity;
+  series.forEach((row, index) => {
+    if (!row || !Number.isFinite(row[0]) || !Number.isFinite(row[2])) return;
+    const gap = Math.abs(row[0] - row[2]);
+    if (gap < min) { min = gap; closest = index; }
+    if (gap > max) { max = gap; widest = index; }
+    if (index < selected) earlier = index;
+    if (index > selected && later < 0) later = index;
+  });
+  return { closest, widest, earlier, later };
+}
