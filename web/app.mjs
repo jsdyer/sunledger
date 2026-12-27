@@ -6,8 +6,9 @@ import {
   months,
   monthChoices,
   seriesFor,
+  solarLead,
   yearOf,
-} from './model.mjs?v=solar-dial';
+} from './model.mjs?v=turn';
 
 const byId = (id) => document.getElementById(id);
 const colours = ['#a64820', '#246b65'];
@@ -78,6 +79,7 @@ function updateMonths(series, selected) {
   })) {
     const button = byId(id);
     button.disabled = index < 0;
+    button.toggleAttribute('data-coolcode-action', index >= 0 && index !== selected);
     button.onclick = index < 0 ? null : () => chooseMonth(index);
     const label = button.querySelector('strong');
     if (label) {
@@ -87,6 +89,7 @@ function updateMonths(series, selected) {
   }
   Array.from(byId('months').children).forEach((button, index) => {
     button.disabled = !series[index];
+    button.toggleAttribute('data-coolcode-action', !button.disabled && index !== selected);
     button.setAttribute('aria-pressed', String(index === selected));
   });
 }
@@ -212,6 +215,7 @@ function drawChart(series, selected, showClear) {
         ? `${months[index]} · ${cities[0]} ${format(row[0])}, ${cities[1]} ${format(row[2])} kWh/m²/day`
         : `${months[index]} · Not available`,
     );
+    if (row && index !== selected) hit.setAttribute('data-coolcode-action', '');
     hit.addEventListener('click', () => chooseMonth(index));
   });
 }
@@ -249,6 +253,33 @@ function tableBody(id, data, period, clear) {
   byId(id).replaceChildren(fragment);
 }
 
+function drawComparison(series, index, period) {
+  const row = series[index];
+  const {leader, percent, alternate} = solarLead(series, index);
+  const answer = byId('solar-answer');
+  byId('solar-period').textContent = months[index] + ' · ' + period;
+  answer.textContent = percent == null ? 'No percentage available' :
+    percent ? cities[leader] + ' gets ' + percent + '% more solar energy' :
+    'The cities get almost equal solar energy';
+  const peak = row && Math.max(row[0], row[2]);
+  document.querySelectorAll('.solar-row').forEach((line, i) => {
+    line.firstElementChild.textContent = cities[i];
+    line.querySelector('b').textContent = format(row?.[2*i]);
+    line.querySelector('i').style.width = (peak > 0 ? 100 * row[2*i] / peak : 0) + '%';
+  });
+  const flip = byId('flip-month');
+  flip.hidden = alternate < 0;
+  flip.toggleAttribute('data-coolcode-action', !flip.hidden);
+  flip.textContent = flip.hidden ? '' : 'Try ' + months[alternate] + ' →';
+  flip.onclick = flip.hidden ? null : () => chooseMonth(alternate);
+  byId('solar-actions').hidden = false;
+  byId('solar-reading').hidden = false;
+  byId('difference').textContent = percent == null
+    ? (row ? 'A percentage comparison needs two positive values.' : 'Paired estimates are unavailable for this month.')
+    : percent ? cities[leader] + ' receives about ' + percent + '% more all-sky energy per day this month.'
+    : 'All-sky daily energy differs by less than 1% between the two cities.';
+}
+
 function render() {
   const period = byId('period').value;
   const index = Number(byId('month').value) - 1;
@@ -274,19 +305,7 @@ function render() {
     ref.hidden = !clear;
     ref.textContent = 'Clear sky ' + format(values?.[offset + 1]);
   }
-  if (values && Math.min(values[0], values[2]) > 0) {
-    const ratio =
-      Math.max(values[0], values[2]) / Math.min(values[0], values[2]);
-    const difference = Math.round((ratio - 1) * 100);
-    const brighter = values[0] > values[2] ? cities[0] : cities[1];
-    byId('difference').textContent = difference
-      ? `${brighter} receives about ${difference}% more all-sky energy per day this month.`
-      : 'All-sky daily energy differs by less than 1% between the two cities.';
-  } else {
-    byId('difference').textContent = values
-      ? 'A percentage comparison needs two positive values.'
-      : 'Paired estimates are unavailable for this month.';
-  }
+  drawComparison(series, index, label);
   byId('month-summary').textContent = `${months[index]} values by year`;
   byId('table-caption').textContent =
     `${months[index]} daily mean energy at both locations (kWh/m²/day). Dashes mark missing months.`;
@@ -312,6 +331,8 @@ function render() {
 }
 
 async function start() {
+  // Avoid presenting the static example as the result of a saved comparison.
+  if (location.search) byId('solar-reading').hidden = true;
   const response = await fetch('./data/solar.json');
   if (!response.ok) throw new Error('Snapshot unavailable');
   edition = await response.json();

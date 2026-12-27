@@ -147,3 +147,32 @@ footer {flex-wrap:wrap;gap:.65rem}
   #months button{font-size:.66rem;padding-inline:0}
   .views a {font-size:.74rem}
 }
+
+/* Keep the result together with its two readings and the dial. */
+cc-finder:not([hidden]) ~ header {display:none}
+.mast h1 {font:750 .84rem/1.25 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--west)}
+#solar-reading {max-width:33rem}
+#solar-period {display:block;font-weight:600;font-size:.94rem;margin:.5rem 0 .3rem}
+#solar-answer {font-size:clamp(1.75rem,3.15vw,2.45rem);font-weight:700;margin:0 0 .65rem;text-wrap:balance}
+.solar-row {display:grid;grid-template-columns:6.25rem minmax(0,1fr) 3.4rem;gap:.35rem;align-items:center;font-weight:650;line-height:1.85}
+.solar-row b {font-variant-numeric:tabular-nums;text-align:right}
+.rail {display:block;background:#eee4cb;height:.82rem;border-radius:2px}
+.rail i {display:block;height:100%}
+.intro small {display:block;margin:.42rem 0 0;font-size:.84rem;color:var(--soft)}
+#solar-actions {display:flex;align-items:center;flex-wrap:wrap;gap:.35rem 1.05rem;margin-top:.67rem;font-size:.98rem;font-weight:700}
+#flip-month {border:1px solid #c38729;border-radius:4px;background:var(--gold);min-height:44px;padding:.5rem 1rem;line-height:1.25}
+#flip-month:hover {background:#ffda8b}
+#solar-actions a {display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:47rem){
+  .intro {max-width:32rem;margin:auto}
+  #solar-period {font-size:.9rem;margin:.25rem 0}
+  #solar-answer {font-size:clamp(1.56rem,6.45vw,1.93rem);margin-bottom:.38rem}
+  .solar-row {grid-template-columns:5.5rem minmax(0,1fr) 2.72rem;font-size:.94rem}
+  #solar-actions {font-size:.9rem;gap:.25rem .85rem;margin-top:.55rem}
+  .intro small {font-size:.77rem;margin-top:.28rem}
+  .sun-dial {margin-top:.6rem}
+}
+@media(max-width:23rem){
+  #solar-actions {gap:.1rem .6rem;font-size:.85rem}
+  #flip-month {padding-inline:.55rem}
+}

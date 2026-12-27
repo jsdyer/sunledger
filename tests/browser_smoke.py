@@ -38,6 +38,20 @@ def main():
                 assert page.locator('#second-energy').inner_text() == '1.14'
                 assert page.locator('#months button').count() == 12
                 assert page.locator('#next-month').is_disabled()
+                assert 'Halifax gets 68%' in page.inner_text('#solar-answer')
+                assert page.inner_text('#flip-month') == 'Try July →'
+                assert page.locator('#flip-month').get_attribute('data-coolcode-action') is not None
+                assert page.locator('#months [aria-pressed=true]').get_attribute('data-coolcode-action') is None
+                page.locator('#flip-month').press('Enter')
+                assert 'Langley gets 14%' in page.inner_text('#solar-answer')
+                assert page.locator('.solar-row b').all_text_contents() == ['6.19', '5.45']
+                assert 'month=7' in page.url
+                assert page.inner_text('#chosen') == 'July'
+                page.reload()
+                page.wait_for_selector('#work')
+                assert page.inner_text('#flip-month') == 'Try December →'
+                page.click('#flip-month')
+                assert page.inner_text('#chosen') == 'December'
                 page.locator('#widest').click()
                 assert page.inner_text('#chosen') == 'March' and 'month=3' in page.url
                 page.locator('#closest').click()
@@ -49,6 +63,9 @@ def main():
                 page.locator('#months [aria-label="January"]').click()
                 assert page.locator('#prev-month').is_disabled()
                 page.locator('#month').select_option('6')
+                assert page.locator('#flip-month').is_hidden()
+                assert page.locator('#flip-month').get_attribute('data-coolcode-action') is None
+                assert 'almost equal' in page.inner_text('#solar-answer')
                 assert page.locator('#first-energy').inner_text() == '5.52'
                 assert page.locator('#second-energy').inner_text() == '5.53'
                 page.locator('#period').select_option('2024')
@@ -81,6 +98,8 @@ def main():
                 page.locator('#month').select_option('12')
                 assert page.locator('#first-energy').inner_text() == '1.00'
                 assert page.locator('#second-energy').inner_text() == '1.17'
+                assert 'Toronto gets 17%' in page.inner_text('#solar-answer')
+                assert page.locator('.solar-row b').all_text_contents() == ['1.00', '1.17']
                 assert page.locator('#first-profile').get_attribute('href') == './cities/winnipeg/'
                 assert 'Toronto' in page.locator('#thead').text_content()
                 assert 'first=winnipeg' in page.url

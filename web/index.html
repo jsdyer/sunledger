@@ -6,8 +6,8 @@
     <meta name="description" content="{{DESCRIPTION}}" />
     <title>Monthly Solar Energy by Canadian City · CoolCode</title>
     <link rel="stylesheet" href="./style.css" />
-    <link rel="stylesheet" href="./almanac.css" />
-    <script type="module" src="./app.mjs?v=solar-dial"></script>
+    <link rel="stylesheet" href="./almanac.css?v=turn" />
+    <script type="module" src="./app.mjs?v=turn"></script>
   <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 <link rel="canonical" href="https://coolcode.ca/sunledger/">
 </head>
@@ -23,7 +23,17 @@
       <div class="mast">
         <div class="intro">
           <h1>{{TITLE}}</h1>
-          <p>How much sunlight reaches a square metre of level ground? Compare monthly solar energy in two Canadian cities.</p>
+          <div id="solar-reading" aria-live="polite" aria-atomic="true">
+            <strong id="solar-period">December · 2001–2020 average</strong>
+            <h2 id="solar-answer">{{SOLAR_LEAD}}</h2>
+            <div class="solar-row"><span>Langley</span><span class="rail" aria-hidden="true"><i class="west" style="width:{{FIRST_WIDTH}}%"></i></span><b>{{FIRST_MEAN}}</b></div>
+            <div class="solar-row"><span>Halifax</span><span class="rail" aria-hidden="true"><i class="east" style="width:{{SECOND_WIDTH}}%"></i></span><b>{{SECOND_MEAN}}</b></div>
+          </div>
+          <small>Daily average on level ground · kWh/m² · NASA POWER</small>
+          <div id="solar-actions" hidden>
+            <button type="button" id="flip-month" hidden></button>
+            <a href="#first">Change cities ↓</a>
+          </div>
         </div>
         <div class="sun-dial">
           <div class="sun-art" aria-hidden="true"></div>
@@ -151,6 +161,7 @@
     </main>
     <footer>
       <span>Sun Ledger</span><a href="https://coolcode.ca/">CoolCode.ca</a>
+      <a href="{{SOURCE_URL}}">Project source ↗</a>
      <a href="https://coolcode.ca/report/?tool=sunledger" referrerpolicy="no-referrer">Report an issue</a></footer>
   </body>
 </html>

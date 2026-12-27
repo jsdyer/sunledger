@@ -53,6 +53,14 @@ class BuildTests(unittest.TestCase):
         self.assertIn('https://coolcode.ca/sunledger/rooftop/', urls)
         self.assertIn('https://coolcode.ca/sunledger/horizon/', urls)
 
+    def test_opening_comparison_preserves_the_static_answer(self):
+        build(self.root)
+        page = (self.root / 'dist/index.html').read_text()
+        self.assertIn('Halifax gets 68% more solar energy', page)
+        self.assertIn('December · 2001–2020 average', page)
+        self.assertIn('<b>0.68</b>', page)
+        self.assertIn('<b>1.14</b>', page)
+
     def test_url_matches_tool_id(self):
         self.edit(url="/different/")
         with self.assertRaises(ValueError): metadata(self.root)

@@ -23,6 +23,22 @@ def page(stage, path, title, description, content):
 </body></html>''', encoding='utf-8')
 
 
+def opening_values(data):
+    """Render the default monthly comparison even when the snapshot cannot be fetched."""
+    rows = [row for row in data['rows'] if '2001' <= row[0][:4] <= '2020' and row[0].endswith('-12')]
+    names = ('Langley', 'Halifax')
+    columns = [data['columns'].index(data['sources'][name]['slug'] + '_all') for name in names]
+    values = [mean(row[col] for row in rows) for col in columns]
+    high, low = max(values), min(values)
+    if low <= 0:
+        raise ValueError('December comparison needs two positive values')
+    gap = int((high / low - 1) * 100 + .5)
+    return dict(SOLAR_LEAD=f'{names[values.index(high)]} gets {gap}% more solar energy' if gap else
+                'The cities get almost equal solar energy',
+                FIRST_MEAN=f'{values[0]:.2f}', SECOND_MEAN=f'{values[1]:.2f}',
+                FIRST_WIDTH=f'{100*values[0]/high:.3f}', SECOND_WIDTH=f'{100*values[1]/high:.3f}')
+
+
 def city_pages(stage, data):
     latest = data['rows'][-1]
     year, month = map(int, latest[0].split('-'))

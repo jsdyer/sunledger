@@ -57,3 +57,26 @@ export function monthChoices(series, selected) {
   });
   return { closest, widest, earlier, later };
 }
+
+// The sign tells us which city leads. Rank by the unrounded percentage
+// relative to the lower value, independent of the clear-sky estimates.
+export function solarLead(series, selected) {
+  function difference(row) {
+    if (!row || ![row[0], row[2]].every(v => Number.isFinite(v) && v > 0)) return null;
+    return (row[0] - row[2]) / Math.min(row[0], row[2]) * 100;
+  }
+  const current = difference(series[selected]);
+  const percent = current == null ? null : Math.round(Math.abs(current));
+  const leader = percent ? (current > 0 ? 0 : 1) : -1;
+  let alternate = -1;
+  let best = 0;
+  if (leader >= 0) series.forEach((row, i) => {
+    const gap = difference(row);
+    if (gap == null || gap * current >= 0 || !Math.round(Math.abs(gap))) return;
+    if (Math.abs(gap) > best) {
+      alternate = i;
+      best = Math.abs(gap);
+    }
+  });
+  return {leader, percent, alternate};
+}

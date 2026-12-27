@@ -8,7 +8,7 @@ import shutil
 import tempfile
 from urllib.parse import urlsplit
 
-from cities import city_pages
+from cities import city_pages, opening_values
 
 ROOT = Path(__file__).resolve().parents[1]
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
@@ -73,6 +73,9 @@ def build(root=ROOT):
         shutil.copytree(web, stage)
         index = stage / "index.html"
         page = index.read_text(encoding="utf-8")
+        data = json.loads((stage / "data/solar.json").read_text())
+        for token, value in opening_values(data).items():
+            page = page.replace("{{" + token + "}}", escape(value))
         for token, key in {"TITLE": "title", "DESCRIPTION": "description", "TOOL_ID": "id", "SOURCE_URL": "source"}.items():
             placeholder = "{{" + token + "}}"
             if placeholder not in page:
@@ -81,7 +84,7 @@ def build(root=ROOT):
         if re.search(r"\{\{[A-Z_]+\}\}", page):
             raise ValueError("Unresolved template placeholder in web/index.html")
         index.write_text(page, encoding="utf-8")
-        city_pages(stage, json.loads((stage / "data/solar.json").read_text()))
+        city_pages(stage, data)
         (stage / ".nojekyll").touch()
         add_tool_navigation(stage)
         if output.exists():
