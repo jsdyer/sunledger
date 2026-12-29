@@ -8,6 +8,7 @@ The Daylight worldwide tab compares two cities on any date. Jump between June an
 Rooftop solar compares monthly electricity from two cities or panel directions. Try Shallow vs steep in Langley. Pick December and June to see how the best of the nine angles can change with the season.
 In Terrain sunrise, try Banff on December 21 and June 21. Open the year comparison below the monthly bars to find the day that loses the most direct sunlight to terrain. Drag the time slider to see which ridges block direct sun. Pick another place or enter coordinates and choose its time zone.
 Choose **Try Orion over Banff in Sky Geometry** to follow the nebula over the same ridge. **Save skyline JSON** exports the full circle of terrain heights for another target or a custom site.
+Choose **Make a sun card** to print a hidden message in Sun Letter. Try NOVA in Halifax at 1:15 pm on Canada Day 2027, then move the preview ten minutes forward to see the shadows shift.
 <!-- /coolcode:guide -->
 
 The opening comparison uses the same NASA record as the full chart. The **Try** button finds the month in which the other city leads by the largest percentage, skipping missing months, ties, gaps that round to zero and zero denominators. When no month qualifies, use the dial to explore the available readings. The two bars start at zero and the largest value fills its row. Compare the printed readings to check changes between months.
@@ -89,3 +90,14 @@ Local clock calculations use the browser’s zone rules, including short and lon
 ## Expand or customize
 
 To add a reference skyline, append a unique site to `scripts/horizons.csv`, run `python3 scripts/horizons.py`, inspect the resulting coordinates and bearings and repeat the build and browser checks above. The selector and exports use the refreshed snapshot. To change the `sunledger-skyline-v1` format, update the exporter in `web/horizon/skyline.mjs` and extend `tests/skyline.test.mjs`. Publish the compatible reader in Sky Geometry first, then deploy Sun Ledger through the existing main workflow.
+
+## Sun Letter section
+
+[Open Sun Letter](https://coolcode.ca/sunledger/sunletter/) · [Source, inputs and refresh instructions](merged/sunletter/README.md) · [Original revision](https://github.com/jsdyer/sunletter/tree/48ddf1db79e816c5ef18edc9fcdf0bb9eecf6bfc)
+
+Maintain this section in `merged/sunletter/`. The host build runs its offline build before publishing both tools together. Existing URLs under `/sunletter/` redirect to the same relative paths in the section. Keep its original counter ID, saved settings and data filenames so Sun Ledger can report the two sections separately and together. The archived repository holds earlier commits. This section has no scheduled collector.
+
+```sh
+(cd merged/sunletter && node --test tests/*.test.mjs && python3 -m unittest discover -s tests && python3 scripts/build.py && python3 tests/browser_smoke.py)
+python3 scripts/build.py
+```

@@ -5,6 +5,8 @@ import json
 from pathlib import Path
 import re
 import shutil
+import subprocess
+import sys
 import tempfile
 from urllib.parse import urlsplit
 
@@ -87,6 +89,10 @@ def build(root=ROOT):
         city_pages(stage, data)
         (stage / ".nojekyll").touch()
         add_tool_navigation(stage)
+        if root == ROOT and tool["id"] == "sunledger":
+            section = root / "merged/sunletter"
+            subprocess.run([sys.executable, "scripts/build.py"], cwd=section, check=True)
+            shutil.copytree(section / "dist", stage / "sunletter")
         if output.exists():
             shutil.rmtree(output)
         shutil.copytree(stage, output)

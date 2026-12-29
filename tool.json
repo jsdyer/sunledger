@@ -1,7 +1,7 @@
 {
   "id": "sunledger",
   "title": "Sun Ledger",
-  "description": "Compare Canadian solar energy, worldwide daylight and rooftop electricity. Find when the Sun clears the local terrain.",
+  "description": "Compare solar energy and rooftop output, find when the Sun clears a hill or print a card that reveals a word in sunlight.",
   "category": "field-kit",
   "tags": [
     "solar energy",
@@ -31,7 +31,15 @@
     "mountains",
     "Banff",
     "sunrise time",
-    "mountain shadow"
+    "mountain shadow",
+    "Sun Letter",
+    "sunletter",
+    "sundial",
+    "sun position",
+    "shadow art",
+    "printable template",
+    "transparency",
+    "optical illusion"
   ],
   "icon": "lightbulb",
   "url": "/sunledger/",
@@ -40,7 +48,7 @@
   "access": "browser",
   "data_info": {
     "mode": "mixed",
-    "detail": "NASA POWER monthly energy, SunriseSunset.io daylight, PVGIS rooftop and horizon profiles, and optional Mapzen terrain tiles.",
+    "detail": "NASA POWER, SunriseSunset.io, PVGIS and optional terrain tiles inform the comparisons. Sun Letter calculates the shadow on your device.",
     "cadence": "Monthly",
     "probes": [
       {

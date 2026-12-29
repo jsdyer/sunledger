@@ -1,0 +1,24 @@
+{
+  "id": "sunletter",
+  "title": "Sun Letter",
+  "description": "Turn a short word into a paper card that sunlight reveals at a time and place you choose.",
+  "category": "field-kit",
+  "tags": [
+    "sundial",
+    "sun position",
+    "shadow art",
+    "Halifax",
+    "printable template",
+    "transparency",
+    "optical illusion"
+  ],
+  "icon": "lightbulb",
+  "url": "/sunletter/",
+  "source": "https://github.com/jsdyer/sunletter",
+  "hosting": "project",
+  "access": "browser",
+  "data_info": {
+    "mode": "local",
+    "detail": "Your word, coordinates and local time drive a solar position calculation in the browser."
+  }
+}

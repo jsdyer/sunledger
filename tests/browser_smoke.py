@@ -38,6 +38,7 @@ def main():
                 assert page.locator('#second-energy').inner_text() == '1.14'
                 assert page.locator('#months button').count() == 12
                 assert page.locator('#next-month').is_disabled()
+                assert page.get_attribute('#sun-letter','href') == '/sunledger/sunletter/'
                 assert 'Halifax gets 68%' in page.inner_text('#solar-answer')
                 assert page.inner_text('#flip-month') == 'Try July →'
                 assert page.locator('#flip-month').get_attribute('data-coolcode-action') is not None
